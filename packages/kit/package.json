@@ -1,0 +1,20 @@
+{
+  "name": "@sites/kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared building blocks for local-business sites: SEO, analytics, layout, blog, booking, legal, forms.",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@tailwindcss/typography": "^0.5.16"
+  },
+  "peerDependencies": {
+    "@astrojs/react": "^4.3.0",
+    "astro": "^5.7.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

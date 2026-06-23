@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+import ContactForm from "@sites/kit/components/ContactForm";
+import { Phone, MapPin, Clock } from "lucide-react";
+---
+
+<Layout title="Book an Appointment" description={`Request an appointment with ${siteConfig.name}.`} canonicalUrl="/contact">
+  <section class="py-20 px-6">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <h1 class="font-display text-4xl md:text-5xl font-extrabold text-slate-800">{siteConfig.cta.heading}</h1>
+        <p class="mt-4 text-lg text-slate-500">{siteConfig.cta.subheading}</p>
+        <div class="mt-8 space-y-3 text-slate-700">
+          <a href={siteConfig.phoneHref} class="flex items-center gap-3 hover:text-brand-primary transition"><span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-brand-primary"><Phone class="h-4 w-4" aria-hidden="true" /></span>{siteConfig.phone}</a>
+          <p class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-brand-primary"><MapPin class="h-4 w-4" aria-hidden="true" /></span>{siteConfig.address.display}</p>
+        </div>
+        <div class="mt-8 rounded-3xl bg-teal-50 p-5">
+          <p class="flex items-center gap-2 font-bold text-slate-800 mb-2"><Clock class="h-4 w-4 text-brand-primary" aria-hidden="true" />Office Hours</p>
+          {siteConfig.hours.map((h) => (<div class="flex justify-between py-1 text-sm text-slate-600"><span>{h.days}</span><span class="font-semibold text-slate-800">{h.time}</span></div>))}
+        </div>
+      </div>
+      <div class="rounded-[2rem] bg-white p-2 shadow-xl shadow-slate-200/60 ring-1 ring-slate-100">
+        <ContactForm web3formsKey={siteConfig.web3formsKey} turnstilesiteKey={siteConfig.turnstilesiteKey} businessName={siteConfig.name} services={siteConfig.services.map((s) => s.title)} heading="Request an Appointment" submitLabel="Request Appointment" client:visible />
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,14 @@
+{
+  "name": "local-business-sites",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monorepo: shared kit (packages/kit) + per-client/per-niche sites (sites/*).",
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "echo \"Run dev inside a site, e.g. npm run dev -w sites/contractor\""
+  }
+}

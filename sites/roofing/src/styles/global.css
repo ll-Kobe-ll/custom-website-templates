@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+/* Let Tailwind scan the shared kit components so their utilities aren't purged. */
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ── Brand colors — change these per client ── */
+  --brand-primary: #0f172a;   /* buttons, links  (slate-900) */
+  --brand-accent:  #ea580c;   /* highlights      (orange-600) */
+
+  /* Fonts (loaded in src/layouts/Layout.astro) */
+  --font-body: "Inter";
+  --font-display: "Archivo";
+
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}

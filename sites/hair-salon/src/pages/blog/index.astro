@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import BlogIndex from "@sites/kit/blog/BlogIndex.astro";
+import { siteConfig } from "@/lib/config";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("blog")).filter((e) => !e.data.draft);
+const posts = entries.map((e) => ({
+  slug: e.id,
+  title: e.data.title,
+  description: e.data.description,
+  pubDate: e.data.pubDate,
+  image: e.data.image,
+}));
+---
+
+<Layout title="Blog" description={siteConfig.blog?.subheading} canonicalUrl="/blog">
+  <BlogIndex config={siteConfig} posts={posts} />
+</Layout>

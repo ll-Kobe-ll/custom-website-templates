@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import BlogPost from "@sites/kit/blog/BlogPost.astro";
+import { siteConfig } from "@/lib/config";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("blog")).filter((e) => !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.pubDate.toISOString(),
+  author: { "@type": "Organization", name: siteConfig.name },
+  publisher: { "@type": "Organization", name: siteConfig.legalName },
+};
+---
+
+<Layout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalUrl={`/blog/${entry.id}`}
+  ogImage={entry.data.image}
+  jsonLd={articleLd}
+>
+  <BlogPost
+    config={siteConfig}
+    title={entry.data.title}
+    description={entry.data.description}
+    pubDate={entry.data.pubDate}
+    author={entry.data.author}
+    image={entry.data.image}
+  >
+    <Content />
+  </BlogPost>
+</Layout>

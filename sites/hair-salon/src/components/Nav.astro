@@ -1,0 +1,23 @@
+---
+import { siteConfig } from "@/lib/config";
+import { ArrowUpRight } from "lucide-react";
+---
+
+<header class="sticky top-0 z-40 bg-[var(--background)]/85 backdrop-blur relative">
+  <div class="mx-auto max-w-6xl px-6 h-20 flex items-center justify-between">
+    <a href="/" class="font-display text-2xl tracking-wide text-foreground">{siteConfig.name}</a>
+    <nav class="hidden md:flex items-center gap-10 text-sm tracking-wide text-stone-500" aria-label="Main navigation">
+      {siteConfig.navLinks.map((link) => (<a href={link.href} class="hover:text-brand-primary transition-colors">{link.label}</a>))}
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="/contact" class="hidden sm:inline-flex items-center gap-1.5 text-sm tracking-wide text-brand-primary border-b border-brand-primary/40 pb-0.5 hover:border-brand-primary transition">Book <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
+      <button id="menu-toggle" class="md:hidden p-2 text-stone-700" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg id="icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg id="icon-close" class="h-6 w-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden md:hidden bg-[var(--background)] border-t border-stone-200 shadow-sm absolute top-full left-0 right-0 z-40" aria-label="Mobile navigation">
+    {siteConfig.navLinks.map((link) => (<a href={link.href} class="block px-6 py-4 text-sm tracking-wide border-b border-stone-100 last:border-0">{link.label}</a>))}
+  </nav>
+</header>

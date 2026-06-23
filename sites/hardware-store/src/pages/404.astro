@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import NotFound from "@sites/kit/components/NotFound.astro";
+import { siteConfig } from "@/lib/config";
+---
+
+<Layout title="Page not found" noindex={true}>
+  <NotFound config={siteConfig} />
+</Layout>

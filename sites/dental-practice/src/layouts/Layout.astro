@@ -1,0 +1,71 @@
+---
+import "@/styles/global.css";
+import BaseLayout from "@sites/kit/layouts/BaseLayout.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { siteConfig } from "@/lib/config";
+import { Phone } from "lucide-react";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
+}
+
+const { title, description, canonicalUrl, ogImage, jsonLd = null, noindex = false } = Astro.props;
+---
+
+<BaseLayout
+  config={siteConfig}
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+  noindex={noindex}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" />
+  </Fragment>
+
+  <Nav />
+  <main id="main-content">
+    <slot />
+  </main>
+  <Footer />
+
+  <a
+    id="floating-call-btn"
+    href={siteConfig.phoneHref}
+    class="fixed bottom-6 right-6 z-50 md:hidden flex items-center gap-2 rounded-full bg-brand-primary px-5 py-3.5 text-white font-bold shadow-xl shadow-brand-primary/30"
+    aria-label={`Call ${siteConfig.name}`}
+  >
+    <Phone class="h-4 w-4 shrink-0" aria-hidden="true" /> Book
+  </a>
+</BaseLayout>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("mobile-nav");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+    nav?.classList.toggle("hidden");
+    iconOpen?.classList.toggle("hidden");
+    iconClose?.classList.toggle("hidden");
+  });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    toggle?.setAttribute("aria-expanded", "false");
+    nav.classList.add("hidden");
+    iconOpen?.classList.remove("hidden");
+    iconClose?.classList.add("hidden");
+  }));
+</script>

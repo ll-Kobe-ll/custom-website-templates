@@ -1,0 +1,11 @@
+# Normalize line endings to LF for everyone who clones the repo
+* text=auto eol=lf
+
+# Treat media + lockfiles as binary (no diffing / no eol conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.ico binary
+package-lock.json -diff

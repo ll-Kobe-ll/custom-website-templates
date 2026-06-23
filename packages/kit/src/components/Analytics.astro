@@ -1,0 +1,34 @@
+---
+import type { SiteConfig } from "../SiteConfig";
+
+interface Props {
+  analytics?: SiteConfig["analytics"];
+}
+
+const { analytics } = Astro.props;
+const provider = analytics?.provider ?? "none";
+const siteId = analytics?.siteId;
+const scriptSrc = analytics?.scriptSrc;
+// Only emit a snippet when configured with a real id.
+const active = provider !== "none" && !!siteId && !siteId.startsWith("YOUR_");
+---
+
+{active && provider === "plausible" && (
+  <script is:inline defer data-domain={siteId} src={scriptSrc ?? "https://plausible.io/js/script.js"}></script>
+)}
+
+{active && provider === "umami" && (
+  <script is:inline defer src={scriptSrc ?? "https://cloud.umami.is/script.js"} data-website-id={siteId}></script>
+)}
+
+{active && provider === "ga4" && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteId}`}></script>
+    <script is:inline define:vars={{ siteId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", siteId);
+    </script>
+  </>
+)}

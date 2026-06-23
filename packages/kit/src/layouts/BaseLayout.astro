@@ -1,0 +1,77 @@
+---
+import type { SiteConfig } from "../SiteConfig";
+import Seo from "../components/Seo.astro";
+import Analytics from "../components/Analytics.astro";
+
+interface Props {
+  config: SiteConfig;
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
+}
+
+const { config, title, description, canonicalUrl, ogImage, jsonLd = null, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+    <meta name="generator" content={Astro.generator} />
+
+    <Seo
+      config={config}
+      title={title}
+      description={description}
+      canonicalUrl={canonicalUrl}
+      ogImage={ogImage}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+
+    <!-- Site-specific <head> (fonts, brand <style>) goes here -->
+    <slot name="head" />
+
+    <Analytics analytics={config.analytics} />
+  </head>
+  <body class="font-sans antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <slot />
+
+    <!-- Kit scroll-reveal: gently fades sections up as they enter view.
+         Skips the hero, anything already on screen, sections that manage
+         their own animations, and visitors who prefer reduced motion. -->
+    <script is:inline>
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var main = document.getElementById("main-content");
+        if (!main || !("IntersectionObserver" in window)) return;
+        var sections = Array.prototype.filter.call(main.children, function (el) {
+          return el.tagName === "SECTION";
+        });
+        var io = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        sections.forEach(function (sec, i) {
+          if (i === 0) return;                              // leave the hero alone
+          if (sec.querySelector("[data-animate]")) return;  // site has its own motion
+          if (sec.getBoundingClientRect().top < window.innerHeight) return; // already visible
+          sec.setAttribute("data-reveal", "");
+          io.observe(sec);
+        });
+      })();
+    </script>
+  </body>
+</html>

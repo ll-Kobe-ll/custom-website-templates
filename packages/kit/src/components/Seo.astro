@@ -1,0 +1,75 @@
+---
+import type { SiteConfig } from "../SiteConfig";
+
+interface Props {
+  config: SiteConfig;
+  title?: string;
+  description?: string;
+  canonicalUrl?: string; // path, e.g. "/about"
+  ogImage?: string;
+  /** Optional extra JSON-LD object merged in (e.g. Article on a blog post). */
+  jsonLd?: Record<string, unknown> | null;
+  noindex?: boolean;
+}
+
+const { config, title, description, canonicalUrl, ogImage, jsonLd = null, noindex = false } = Astro.props;
+
+const base = new URL(config.url);
+const path = canonicalUrl ?? Astro.url.pathname;
+const canonical = new URL(path, base).href;
+
+const fullTitle = title ? `${title} | ${config.name}` : `${config.name} — ${config.tagline}`;
+const desc = description ?? config.description;
+const ogImg = new URL(ogImage ?? config.seo?.ogImage ?? config.schema.image, base).href;
+const twitter = config.seo?.twitter;
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": config.schema.type,
+  name: config.legalName,
+  image: new URL(config.schema.image, base).href,
+  telephone: config.phoneHref.replace("tel:", ""),
+  email: config.email || undefined,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: config.address.street,
+    addressLocality: config.address.city,
+    addressRegion: config.address.state,
+    postalCode: config.address.zip,
+    addressCountry: "US",
+  },
+  url: config.url,
+  areaServed: config.schema.areaServed,
+  openingHours: config.openingHours,
+  priceRange: config.schema.priceRange,
+  sameAs: [config.social.facebook, config.social.instagram, config.social.yelp].filter(Boolean),
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+
+<!-- Open Graph -->
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={config.name} />
+<meta property="og:image" content={ogImg} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={ogImg} />
+{twitter && <meta name="twitter:site" content={twitter} />}
+
+<!-- Favicons (place these files in /public) -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<script type="application/ld+json" set:html={JSON.stringify(business)} />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

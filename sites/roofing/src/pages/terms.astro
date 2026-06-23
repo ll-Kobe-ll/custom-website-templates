@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Terms from "@sites/kit/legal/Terms.astro";
+import { siteConfig } from "@/lib/config";
+---
+
+<Layout title="Terms of Service" canonicalUrl="/terms" noindex={true}>
+  <Terms config={siteConfig} />
+</Layout>

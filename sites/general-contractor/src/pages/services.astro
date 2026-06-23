@@ -1,0 +1,36 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+---
+
+<Layout title="Services" description={siteConfig.servicesSubheading} canonicalUrl="/services">
+  <section class="bg-gray-50 py-16 px-6">
+    <div class="mx-auto max-w-4xl text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold">{siteConfig.servicesHeading}</h1>
+      <p class="mt-4 text-lg text-gray-600">{siteConfig.servicesSubheading}</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="mx-auto max-w-5xl space-y-10">
+      {siteConfig.services.map((s, i) => (
+        <article class={`grid md:grid-cols-2 gap-8 items-center ${i % 2 ? "md:[&>*:first-child]:order-last" : ""}`}>
+          <div class="h-56 rounded-2xl bg-gray-200 bg-center bg-cover shadow-sm" style={`background-image:url('${s.img}')`} aria-hidden="true"></div>
+          <div>
+            <h2 class="text-2xl font-bold text-brand-primary">{s.title}</h2>
+            <p class="mt-3 text-gray-600 leading-relaxed">{s.desc}</p>
+            <a href="/contact" class="mt-5 inline-flex items-center gap-1 font-semibold text-brand-primary">Get a free estimate →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 px-6 bg-gradient-to-r from-brand-primary to-brand-accent text-white text-center">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="text-3xl md:text-4xl font-extrabold">{siteConfig.cta.heading}</h2>
+      <p class="mt-3 text-white/90">{siteConfig.cta.subheading}</p>
+      <a href="/contact" class="mt-8 inline-flex rounded-full bg-white px-8 py-3 font-semibold text-brand-primary hover:bg-gray-50 transition">Request a Free Estimate</a>
+    </div>
+  </section>
+</Layout>

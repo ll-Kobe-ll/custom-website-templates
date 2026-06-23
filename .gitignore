@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+
+# leftover husks pending a reboot to delete
+_trash-*/
+.DS_Store

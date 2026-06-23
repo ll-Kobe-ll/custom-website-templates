@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#d1d5db"/>
+  <rect x="500" y="340" width="200" height="120" rx="8" fill="#9ca3af"/>
+  <text x="600" y="410" font-family="system-ui,sans-serif" font-size="22" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">[ Photo Placeholder ]</text>
+  <text x="600" y="440" font-family="system-ui,sans-serif" font-size="14" fill="#9ca3af" text-anchor="middle">Replace with your image in /public</text>
+</svg>

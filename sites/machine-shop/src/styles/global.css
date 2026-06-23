@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+/* Let Tailwind scan the shared kit components so their utilities aren't purged. */
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/* This site uses a mono face heavily; register it so `font-mono` resolves. */
+@theme inline {
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* ── Brand colors — change these per client ── */
+  --brand-primary: #1e293b;   /* buttons, links  (slate-800 / steel) */
+  --brand-accent:  #f59e0b;   /* highlights      (amber-500)         */
+
+  /* Fonts (loaded in src/layouts/Layout.astro) */
+  --font-body: "IBM Plex Sans";
+  --font-display: "Space Grotesk";
+
+  --radius: 0rem;              /* sharp, machined edges */
+  --background: oklch(0.985 0.002 250);  /* cool paper */
+  --foreground: oklch(0.18 0.02 250);
+  --border: oklch(0.88 0.01 250);
+  --ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  /* Technical display heading tracking (kit sets the family) */
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}

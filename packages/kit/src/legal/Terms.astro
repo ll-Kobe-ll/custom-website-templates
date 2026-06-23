@@ -1,0 +1,38 @@
+---
+import type { SiteConfig } from "../SiteConfig";
+
+interface Props { config: SiteConfig; }
+const { config } = Astro.props;
+const updated = config.legal?.lastUpdated ?? new Date().toISOString().slice(0, 10);
+const jurisdiction = config.legal?.jurisdiction ?? `the state of ${config.address.state}`;
+---
+
+<section class="py-16 px-6">
+  <div class="mx-auto max-w-3xl prose prose-headings:font-display">
+    <h1>Terms of Service</h1>
+    <p><em>Last updated: {updated}</em></p>
+
+    <p>These Terms govern your use of {config.url}, operated by {config.legalName}. By using this website, you agree to these Terms.</p>
+
+    <h2>Use of this website</h2>
+    <p>This website is provided for general informational purposes about our products and services. Content may change without notice. You agree not to misuse the site or attempt to disrupt its operation.</p>
+
+    <h2>No guarantee</h2>
+    <p>While we strive for accuracy, information on this site (including pricing, availability, hours, and service details) is provided "as is" without warranties of any kind, and may not always be current. Contact us directly to confirm any details before relying on them.</p>
+
+    <h2>Quotes and inquiries</h2>
+    <p>Submitting a form or requesting a quote does not create a binding contract. Any services are subject to a separate agreement and confirmation by {config.name}.</p>
+
+    <h2>Intellectual property</h2>
+    <p>All content on this site, including text, graphics, and logos, is the property of {config.legalName} or its licensors and may not be reproduced without permission.</p>
+
+    <h2>Limitation of liability</h2>
+    <p>To the fullest extent permitted by law, {config.legalName} is not liable for any damages arising from your use of, or inability to use, this website.</p>
+
+    <h2>Governing law</h2>
+    <p>These Terms are governed by the laws of {jurisdiction}, without regard to its conflict-of-law provisions.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these Terms? Contact us at <a href={`mailto:${config.email}`}>{config.email}</a> or {config.phone}.</p>
+  </div>
+</section>

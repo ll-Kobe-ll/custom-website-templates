@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+---
+
+<Layout title="About" description={siteConfig.about.body.slice(0, 150)} canonicalUrl="/about">
+  <section class="py-20 px-6">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
+      <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-square object-cover rounded-[2.5rem] shadow-xl" loading="lazy" decoding="async" />
+      <div>
+        <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Why Us</span>
+        <h1 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">{siteConfig.about.heading}</h1>
+        <p class="mt-5 text-slate-500 text-lg leading-relaxed">{siteConfig.about.body}</p>
+        <dl class="mt-8 grid grid-cols-2 gap-4">
+          {siteConfig.stats.map((stat) => (
+            <div class="rounded-3xl bg-white p-5 shadow-md shadow-slate-200/60 ring-1 ring-slate-100">
+              <dd class="font-display text-3xl font-extrabold text-brand-primary">{stat.value}</dd>
+              <dt class="mt-1 text-sm text-slate-500">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+        <a href="/contact" class="mt-8 inline-flex rounded-full bg-brand-primary px-8 py-4 text-white font-bold shadow-xl shadow-brand-primary/25 hover:scale-105 transition">{siteConfig.about.ctaLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6 bg-gradient-to-b from-white to-teal-50/50">
+    <div class="mx-auto max-w-6xl text-center">
+      <h2 class="font-display text-4xl font-extrabold text-slate-800">{siteConfig.processHeading}</h2>
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        {siteConfig.processSteps.map((s) => (
+          <div class="rounded-[2rem] bg-gradient-to-br from-teal-50 to-sky-50 p-7">
+            <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand-primary font-display text-xl font-extrabold shadow-md">{s.n}</span>
+            <h3 class="mt-4 font-display font-bold text-slate-800">{s.title}</h3>
+            <p class="mt-2 text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

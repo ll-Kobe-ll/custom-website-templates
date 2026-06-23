@@ -1,0 +1,21 @@
+---
+import { siteConfig } from "@/lib/config";
+import { Heart } from "lucide-react";
+const year = new Date().getFullYear();
+---
+
+<footer class="py-12 px-6 bg-slate-50">
+  <div class="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2 font-display text-lg font-extrabold text-slate-800">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary text-white"><Heart class="h-4 w-4" aria-hidden="true" /></span>
+      {siteConfig.name}
+    </div>
+    <nav class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-slate-500">
+      <a href="/" class="hover:text-brand-primary transition">Home</a>
+      {siteConfig.navLinks.map((link) => (<a href={link.href} class="hover:text-brand-primary transition">{link.label}</a>))}
+      <a href="/privacy" class="hover:text-brand-primary transition">Privacy</a>
+      <a href="/terms" class="hover:text-brand-primary transition">Terms</a>
+    </nav>
+    <p class="text-xs text-slate-400">&copy; {year} {siteConfig.copyrightName}</p>
+  </div>
+</footer>

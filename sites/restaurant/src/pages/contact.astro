@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+import ContactForm from "@sites/kit/components/ContactForm";
+import { Phone, MapPin, Mail, Clock } from "lucide-react";
+---
+
+<Layout title="Contact & Reservations" description={`Reserve a table or get in touch with ${siteConfig.name}.`} canonicalUrl="/contact">
+  <section class="py-20 px-6 bg-stone-900 text-white">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-start">
+      <div>
+        <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">Reservations</p>
+        <h1 class="mt-3 text-4xl md:text-5xl font-extrabold">{siteConfig.cta.heading}</h1>
+        <p class="mt-4 text-stone-300 leading-relaxed">{siteConfig.cta.subheading}</p>
+        <div class="mt-8 space-y-3 text-sm">
+          <a href={siteConfig.phoneHref} class="flex items-center gap-3 hover:text-brand-accent transition"><Phone class="h-4 w-4 text-brand-accent" aria-hidden="true" />{siteConfig.phone}</a>
+          <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 hover:text-brand-accent transition"><Mail class="h-4 w-4 text-brand-accent" aria-hidden="true" />{siteConfig.email}</a>
+          <p class="flex items-center gap-3"><MapPin class="h-4 w-4 text-brand-accent" aria-hidden="true" />{siteConfig.address.display}</p>
+        </div>
+        <div class="mt-8 border-t border-white/10 pt-6">
+          <p class="flex items-center gap-2 text-brand-accent uppercase tracking-widest text-xs mb-3"><Clock class="h-4 w-4" aria-hidden="true" />Hours</p>
+          {siteConfig.hours.map((h) => (
+            <div class="flex justify-between py-1.5 border-b border-white/10 last:border-0 text-sm"><span class="text-stone-300">{h.days}</span><span>{h.time}</span></div>
+          ))}
+        </div>
+      </div>
+      <ContactForm web3formsKey={siteConfig.web3formsKey} turnstilesiteKey={siteConfig.turnstilesiteKey} businessName={siteConfig.name} heading="Reserve or Inquire" submitLabel="Send Request" client:visible />
+    </div>
+  </section>
+</Layout>

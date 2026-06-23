@@ -1,0 +1,157 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+import ContactForm from "@sites/kit/components/ContactForm";
+import { Phone, MapPin, Clock, ArrowUpRight, Instagram } from "lucide-react";
+
+const { headline, headlineHighlight } = siteConfig.hero;
+const parts = headline.split(headlineHighlight);
+const beforeHighlight = parts[0] ?? headline;
+const afterHighlight = parts[1] ?? "";
+---
+
+<Layout canonicalUrl="/">
+  <!-- ===== Hero (split) ===== -->
+  <section class="mx-auto max-w-6xl px-6 pt-12 md:pt-20 pb-24 grid md:grid-cols-2 gap-12 items-center" aria-label="Hero">
+    <div>
+      <p class="text-brand-accent tracking-[0.3em] uppercase text-xs">{siteConfig.tagline}</p>
+      <h1 class="mt-6 font-display text-6xl md:text-8xl leading-[0.95] text-foreground">
+        {beforeHighlight}<span class="italic text-brand-primary">{headlineHighlight}</span>{afterHighlight}
+      </h1>
+      <p class="mt-8 max-w-md text-stone-500 text-lg leading-relaxed">{siteConfig.hero.subheadline}</p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4">
+        <a href={siteConfig.hero.primaryCTA.href} class="inline-flex justify-center rounded-sm bg-brand-primary px-8 py-3.5 text-white text-sm tracking-widest uppercase hover:bg-brand-accent transition">{siteConfig.hero.primaryCTA.label}</a>
+        <a href={siteConfig.hero.secondaryCTA.href} class="inline-flex justify-center items-center gap-1.5 px-2 py-3.5 text-sm tracking-widest uppercase text-foreground hover:text-brand-primary transition">{siteConfig.hero.secondaryCTA.label} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+      <div class="mt-12 flex flex-wrap gap-x-8 gap-y-2 text-xs uppercase tracking-widest text-stone-400">
+        {siteConfig.hero.trustBadges.map((b) => (<span>{b.text}</span>))}
+      </div>
+    </div>
+    <div class="relative">
+      <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[3/4] object-cover" loading="eager" decoding="async" />
+      <div class="absolute -z-10 -top-6 -right-6 w-2/3 h-2/3 bg-brand-accent/10" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ===== Services / price list ===== -->
+  <section id="services" class="py-24 px-6 bg-[#f7f1f4]" aria-label="Services">
+    <div class="mx-auto max-w-4xl">
+      <div class="text-center">
+        <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">Menu</p>
+        <h2 class="mt-3 font-display text-5xl md:text-6xl">{siteConfig.servicesHeading}</h2>
+        <p class="mt-4 text-stone-500 max-w-xl mx-auto">{siteConfig.servicesSubheading}</p>
+      </div>
+      <ol class="mt-14 space-y-0">
+        {siteConfig.services.map((s, i) => {
+          const [name, price] = s.title.split("—");
+          return (
+            <li class="grid grid-cols-[auto_1fr] gap-x-6 py-7 border-t border-stone-300 last:border-b items-baseline">
+              <span class="font-display text-2xl text-brand-accent/60">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-display text-2xl md:text-3xl text-foreground">{name.trim()}</h3>
+                  {price && <span class="text-sm tracking-widest uppercase text-brand-primary whitespace-nowrap">{price.trim()}</span>}
+                </div>
+                <p class="mt-2 text-stone-500 leading-relaxed">{s.desc}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div class="mt-12 text-center">
+        <a href="/services" class="inline-flex items-center gap-1.5 text-sm tracking-widest uppercase text-brand-primary border-b border-brand-primary/40 pb-1 hover:border-brand-primary transition">Full Services & Pricing <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="py-24 px-6" aria-label="About">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
+      <div>
+        <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">The Studio</p>
+        <h2 class="mt-3 font-display text-5xl md:text-6xl leading-tight">{siteConfig.about.heading}</h2>
+        <p class="mt-6 text-stone-500 text-lg leading-relaxed">{siteConfig.about.body}</p>
+        <dl class="mt-10 grid grid-cols-2 gap-y-6 gap-x-4">
+          {siteConfig.stats.map((stat) => (
+            <div>
+              <dd class="font-display text-4xl text-brand-primary">{stat.value}</dd>
+              <dt class="mt-1 text-xs uppercase tracking-widest text-stone-400">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-square object-cover" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="py-20 px-6 bg-foreground text-[var(--background)]" aria-label="What to expect">
+    <div class="mx-auto max-w-6xl">
+      <h2 class="font-display text-4xl md:text-5xl text-center text-[var(--background)]">{siteConfig.processHeading}</h2>
+      <div class="mt-14 grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+        {siteConfig.processSteps.map((s) => (
+          <div class="border-t border-white/20 pt-5">
+            <span class="font-display text-3xl text-brand-accent">0{s.n}</span>
+            <h3 class="mt-2 text-lg tracking-wide">{s.title}</h3>
+            <p class="mt-2 text-sm text-stone-400 leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section id="testimonials" class="py-24 px-6" aria-label="Reviews">
+    <div class="mx-auto max-w-5xl text-center">
+      <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">Kind Words</p>
+      <h2 class="mt-3 font-display text-5xl md:text-6xl">{siteConfig.testimonialsHeading}</h2>
+      <div class="mt-14 grid gap-12 md:grid-cols-2 text-left">
+        {siteConfig.testimonials.map((t) => (
+          <figure>
+            <blockquote class="font-display text-2xl md:text-3xl italic leading-snug text-foreground">“{t.text}”</blockquote>
+            <figcaption class="mt-4 text-xs uppercase tracking-[0.2em] text-brand-primary">{t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="py-24 px-6 bg-[#f7f1f4]" aria-label="FAQ">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="font-display text-5xl md:text-6xl text-center">{siteConfig.faqHeading}</h2>
+      <div class="mt-12">
+        {siteConfig.faq.map((f) => (
+          <details class="group border-t border-stone-300 last:border-b">
+            <summary class="cursor-pointer list-none py-6 text-lg tracking-wide flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <span>{f.q}</span>
+              <span class="text-brand-accent shrink-0 group-open:rotate-45 transition-transform text-xl" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-stone-500 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="py-24 px-6" aria-label="Contact">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-start">
+      <div>
+        <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">Appointments</p>
+        <h2 class="mt-3 font-display text-5xl md:text-6xl leading-tight">{siteConfig.cta.heading}</h2>
+        <p class="mt-5 text-stone-500 text-lg leading-relaxed">{siteConfig.cta.subheading}</p>
+        <div class="mt-10 space-y-4 text-sm">
+          <a href={siteConfig.phoneHref} class="flex items-center gap-3 hover:text-brand-primary transition"><Phone class="h-4 w-4 text-brand-accent" aria-hidden="true" />{siteConfig.phone}</a>
+          <p class="flex items-center gap-3"><MapPin class="h-4 w-4 text-brand-accent" aria-hidden="true" />{siteConfig.address.display}</p>
+          {siteConfig.social.instagram && (<a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-brand-primary transition"><Instagram class="h-4 w-4 text-brand-accent" aria-hidden="true" />Follow on Instagram</a>)}
+        </div>
+        <div class="mt-8 border-t border-stone-200 pt-6">
+          <p class="flex items-center gap-2 text-brand-primary uppercase tracking-widest text-xs mb-3"><Clock class="h-4 w-4" aria-hidden="true" />Hours</p>
+          {siteConfig.hours.map((h) => (<div class="flex justify-between py-1.5 text-sm border-b border-stone-100 last:border-0"><span class="text-stone-500">{h.days}</span><span>{h.time}</span></div>))}
+        </div>
+      </div>
+      <ContactForm web3formsKey={siteConfig.web3formsKey} turnstilesiteKey={siteConfig.turnstilesiteKey} businessName={siteConfig.name} client:visible />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PrivacyPolicy from "@sites/kit/legal/PrivacyPolicy.astro";
+import { siteConfig } from "@/lib/config";
+---
+
+<Layout title="Privacy Policy" canonicalUrl="/privacy" noindex={true}>
+  <PrivacyPolicy config={siteConfig} />
+</Layout>

@@ -1,0 +1,28 @@
+---
+import type { SiteConfig } from "../SiteConfig";
+
+interface Props {
+  booking?: SiteConfig["booking"];
+  /** Tailwind classes for the button (so each site can style to its design). */
+  class?: string;
+  label?: string;
+  /** Fallback link if booking isn't configured (e.g. "#contact"). */
+  fallbackHref?: string;
+}
+
+const { booking, class: className = "", label, fallbackHref = "#contact" } = Astro.props;
+const provider = booking?.provider ?? "none";
+const url = booking?.url;
+const active = provider !== "none" && !!url && !url.startsWith("YOUR_");
+const text = label ?? booking?.label ?? "Book Now";
+const href = active ? url! : fallbackHref;
+const external = active;
+---
+
+<a
+  href={href}
+  class={className}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+>
+  {text}
+</a>

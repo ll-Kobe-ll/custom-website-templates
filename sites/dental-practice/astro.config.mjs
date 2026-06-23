@@ -1,0 +1,14 @@
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+// Keep `site` in sync with siteConfig.url — used for sitemap + canonical URLs.
+export default defineConfig({
+  output: 'static',
+  site: 'https://example.com',
+  integrations: [react(), sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

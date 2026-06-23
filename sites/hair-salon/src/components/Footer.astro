@@ -1,0 +1,17 @@
+---
+import { siteConfig } from "@/lib/config";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-stone-200 py-12 px-6">
+  <div class="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
+    <p class="font-display text-2xl">{siteConfig.name}</p>
+    <nav class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-stone-500">
+      <a href="/" class="hover:text-brand-primary transition">Home</a>
+      {siteConfig.navLinks.map((link) => (<a href={link.href} class="hover:text-brand-primary transition">{link.label}</a>))}
+      <a href="/privacy" class="hover:text-brand-primary transition">Privacy</a>
+      <a href="/terms" class="hover:text-brand-primary transition">Terms</a>
+    </nav>
+    <p class="text-xs text-stone-400">&copy; {year} {siteConfig.copyrightName}</p>
+  </div>
+</footer>

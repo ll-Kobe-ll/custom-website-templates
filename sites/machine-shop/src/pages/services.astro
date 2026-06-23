@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+import { ArrowRight, CheckCircle } from "lucide-react";
+---
+
+<Layout title="Capabilities" description={siteConfig.servicesSubheading} canonicalUrl="/services">
+  <section class="py-20 px-6">
+    <div class="mx-auto max-w-6xl">
+      <p class="font-mono text-brand-primary text-xs uppercase tracking-widest">// Capabilities</p>
+      <h1 class="mt-2 font-display text-4xl md:text-5xl font-bold">{siteConfig.servicesHeading}</h1>
+      <p class="mt-4 max-w-2xl text-slate-600">{siteConfig.servicesSubheading}</p>
+
+      <div class="mt-12 space-y-px bg-slate-200 border border-slate-200">
+        {siteConfig.services.map((s, i) => (
+          <article class="bg-[var(--background)] p-8 grid md:grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-l-2 border-brand-accent">
+            <span class="font-mono text-2xl text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h2 class="font-display text-2xl font-bold uppercase tracking-tight">{s.title}</h2>
+              <p class="mt-2 text-slate-600 leading-relaxed">{s.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 bg-slate-950 text-white p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <p class="font-mono text-brand-accent text-xs uppercase tracking-widest">// Ready to quote</p>
+          <p class="mt-2 font-display text-2xl font-bold">Send us a print and we'll handle the rest.</p>
+        </div>
+        <a href="/contact" class="inline-flex items-center gap-2 bg-brand-accent px-7 py-3.5 text-slate-950 font-mono text-sm font-semibold uppercase tracking-wider hover:bg-amber-400 transition whitespace-nowrap">Request a Quote <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+    </div>
+  </section>
+</Layout>

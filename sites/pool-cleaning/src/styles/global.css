@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+/* Let Tailwind scan the shared kit components so their utilities aren't purged. */
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+/* This site uses `font-serif` for headings; map it to the heading font. */
+@theme inline {
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+}
+
+:root {
+  --brand-primary: #0057A8;
+  --brand-accent: #38BDF8;
+
+  /* Fonts (loaded in src/layouts/Layout.astro) */
+  --font-body: "DM Sans";
+  --font-heading: "Playfair Display";
+  --font-display: "Playfair Display";
+
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+/* Hero entrance animation */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-fade-in {
+  opacity: 0;
+  animation: heroFadeUp 0.5s ease-out forwards;
+}
+
+/* Scroll-triggered fade-up animations.
+   The .js class is added by script so content is visible without JS. */
+.js [data-animate] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.js [data-animate].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for child [data-animate] inside a [data-stagger] parent */
+.js [data-stagger] [data-animate]:nth-child(1) { transition-delay: 0ms; }
+.js [data-stagger] [data-animate]:nth-child(2) { transition-delay: 80ms; }
+.js [data-stagger] [data-animate]:nth-child(3) { transition-delay: 160ms; }
+.js [data-stagger] [data-animate]:nth-child(4) { transition-delay: 240ms; }
+.js [data-stagger] [data-animate]:nth-child(5) { transition-delay: 320ms; }
+.js [data-stagger] [data-animate]:nth-child(6) { transition-delay: 400ms; }
+
+/* Gallery crossfade */
+.gallery-slide {
+  transition: opacity 0.3s ease-in-out;
+}

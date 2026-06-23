@@ -1,0 +1,29 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/lib/config";
+import { Smile, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
+const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
+---
+
+<Layout title="Services" description={siteConfig.servicesSubheading} canonicalUrl="/services">
+  <section class="py-20 px-6 bg-gradient-to-b from-teal-50/60 to-white">
+    <div class="mx-auto max-w-6xl text-center">
+      <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Our Services</span>
+      <h1 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800">{siteConfig.servicesHeading}</h1>
+      <p class="mt-3 text-slate-500 max-w-2xl mx-auto">{siteConfig.servicesSubheading}</p>
+      <div class="mt-12 grid gap-8 md:grid-cols-3 text-left">
+        {siteConfig.services.map((s, i) => {
+          const Icon = SERVICE_ICONS[i] ?? Smile;
+          return (
+            <article class="rounded-[2rem] bg-white p-8 shadow-lg shadow-slate-200/60 ring-1 ring-slate-100">
+              <span class="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-teal-100 to-sky-100 text-brand-primary"><Icon class="h-8 w-8" aria-hidden="true" /></span>
+              <h2 class="mt-5 font-display text-xl font-bold text-slate-800">{s.title}</h2>
+              <p class="mt-3 text-slate-500 leading-relaxed">{s.desc}</p>
+            </article>
+          );
+        })}
+      </div>
+      <a href="/contact" class="mt-12 inline-flex items-center gap-2 rounded-full bg-brand-primary px-8 py-4 text-white font-bold shadow-xl shadow-brand-primary/25 hover:scale-105 transition">Book an Appointment <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+    </div>
+  </section>
+</Layout>

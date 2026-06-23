@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+/* Let Tailwind scan the shared kit components so their utilities aren't purged. */
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ── Brand colors — change these per client ── */
+  --brand-primary: #b45309;   /* buttons, links  (amber-700)  */
+  --brand-accent:  #ea580c;   /* highlights      (orange-600) */
+
+  /* Fonts (loaded in src/layouts/Layout.astro) */
+  --font-body: "DM Sans";
+  --font-display: "Playfair Display";
+
+  --radius: 0.25rem;          /* tight, editorial */
+  --background: oklch(0.995 0.006 85);  /* warm cream */
+  --foreground: oklch(0.2 0.02 50);
+  --border: oklch(0.9 0.01 80);
+  --ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  /* Editorial serif heading tracking (kit sets the family) */
+  h1, h2, h3 { letter-spacing: -0.01em; }
+}
