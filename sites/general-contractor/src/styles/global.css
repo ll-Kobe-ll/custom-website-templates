@@ -1,18 +1,21 @@
 @import "tailwindcss";
 @import "@sites/kit/styles/tokens.css";
 
-/* Let Tailwind scan the shared kit components so their utilities aren't purged. */
 @source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@theme inline {
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* ── Brand colors — change these per client ── */
-  --brand-primary: #1e40af;   /* buttons, links  (blue-800) */
-  --brand-accent:  #f59e0b;   /* highlights      (amber-500) */
+  --brand-primary: #2F4538;
+  --brand-accent:  #B8945F;
 
-  /* Fonts (loaded in src/layouts/Layout.astro). No --font-display = use body for headings. */
-  --font-body: "Inter";
+  --font-body: "Source Sans 3";
+  --font-heading: "Libre Baskerville";
+  --font-display: "Libre Baskerville";
 
   --radius: 0.5rem;
   --background: oklch(1 0 0);

@@ -16,7 +16,7 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
   <section class="relative bg-slate-950 text-white overflow-hidden" aria-label="Hero">
     <div class="absolute inset-0" style={blueprint} aria-hidden="true"></div>
     <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-950/70 to-transparent" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <div class="relative z-10 mx-auto max-w-6xl px-6 py-28 md:py-36" data-hero>
       <p class="font-mono text-brand-accent text-sm tracking-wider">// {siteConfig.tagline}</p>
       <h1 class="mt-6 font-display text-5xl md:text-7xl font-bold leading-[1.02] max-w-3xl">
         {beforeHighlight}<span class="text-brand-accent">{headlineHighlight}</span>{afterHighlight}
@@ -47,9 +47,9 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
         </div>
         <p class="hidden md:block max-w-sm text-slate-500 text-sm">{siteConfig.servicesSubheading}</p>
       </div>
-      <div class="mt-10 grid gap-px bg-slate-200 md:grid-cols-3 border border-slate-200">
+      <div class="mt-10 grid gap-px bg-slate-200 md:grid-cols-3 border border-slate-200" data-stagger>
         {siteConfig.services.map((s, i) => (
-          <article class="bg-[var(--background)] p-7 border-t-2 border-brand-accent">
+          <article class="bg-[var(--background)] p-7 border-t-2 border-brand-accent" data-animate>
             <span class="font-mono text-sm text-slate-400">{String(i + 1).padStart(2, "0")} /</span>
             <h3 class="mt-3 font-display text-xl font-bold uppercase tracking-tight">{s.title}</h3>
             <p class="mt-3 text-slate-600 text-sm leading-relaxed">{s.desc}</p>
@@ -64,9 +64,9 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
   <section class="py-20 px-6 bg-slate-950 text-white" aria-label="Specifications">
     <div class="mx-auto max-w-6xl">
       <p class="font-mono text-brand-accent text-xs uppercase tracking-widest mb-6">// Shop Specs</p>
-      <div class="grid sm:grid-cols-2 md:grid-cols-4 border-t border-l border-slate-800">
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 border-t border-l border-slate-800" data-stagger>
         {siteConfig.stats.map((stat) => (
-          <div class="border-b border-r border-slate-800 p-6">
+          <div class="border-b border-r border-slate-800 p-6" data-animate>
             <dd class="font-mono text-3xl md:text-4xl font-semibold text-brand-accent">{stat.value}</dd>
             <dt class="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">{stat.label}</dt>
           </div>
@@ -78,11 +78,11 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
   <!-- ===== About ===== -->
   <section id="about" class="py-24 px-6" aria-label="About">
     <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-12 items-center">
-      <div class="relative">
+      <div class="relative" data-animate="left">
         <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[4/3] object-cover grayscale border border-slate-300" loading="lazy" decoding="async" />
         <span class="absolute top-0 left-0 bg-brand-accent text-slate-950 font-mono text-[11px] px-3 py-1 uppercase tracking-wider">ISO-minded</span>
       </div>
-      <div>
+      <div data-animate="right">
         <p class="font-mono text-brand-primary text-xs uppercase tracking-widest">// The Shop</p>
         <h2 class="mt-2 font-display text-4xl md:text-5xl font-bold">{siteConfig.about.heading}</h2>
         <p class="mt-5 text-slate-600 leading-relaxed">{siteConfig.about.body}</p>
@@ -95,9 +95,9 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
   <section class="py-20 px-6 bg-slate-100" aria-label="Process">
     <div class="mx-auto max-w-6xl">
       <h2 class="font-display text-4xl md:text-5xl font-bold text-center">{siteConfig.processHeading}</h2>
-      <div class="mt-12 grid gap-px bg-slate-300 sm:grid-cols-2 md:grid-cols-4 border border-slate-300">
+      <div class="mt-12 grid gap-px bg-slate-300 sm:grid-cols-2 md:grid-cols-4 border border-slate-300" data-stagger>
         {siteConfig.processSteps.map((s) => (
-          <div class="bg-slate-100 p-6">
+          <div class="bg-slate-100 p-6" data-animate>
             <span class="font-mono text-2xl font-semibold text-brand-primary">0{s.n}</span>
             <h3 class="mt-3 font-display font-bold uppercase tracking-tight">{s.title}</h3>
             <p class="mt-2 text-slate-600 text-sm leading-relaxed">{s.desc}</p>
@@ -112,9 +112,9 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
     <div class="mx-auto max-w-6xl">
       <p class="font-mono text-brand-primary text-xs uppercase tracking-widest">// Clients</p>
       <h2 class="mt-2 font-display text-4xl md:text-5xl font-bold">{siteConfig.testimonialsHeading}</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="mt-10 grid gap-6 md:grid-cols-2" data-stagger>
         {siteConfig.testimonials.map((t) => (
-          <figure class="border border-slate-200 border-l-2 border-l-brand-accent p-7">
+          <figure class="border border-slate-200 border-l-2 border-l-brand-accent p-7" data-animate>
             <blockquote class="text-slate-700 leading-relaxed">"{t.text}"</blockquote>
             <figcaption class="mt-4 font-mono text-xs uppercase tracking-wider text-brand-primary">{t.name}</figcaption>
           </figure>

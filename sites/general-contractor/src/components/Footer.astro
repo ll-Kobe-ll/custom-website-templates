@@ -3,39 +3,43 @@ import { siteConfig } from "@/lib/config";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-900 text-gray-300">
-  <div class="mx-auto max-w-6xl px-6 py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-    <div>
-      <div class="flex items-center gap-2 font-extrabold text-white">
-        <span class="inline-block h-6 w-6 rounded-md bg-gradient-to-br from-brand-accent to-brand-primary shrink-0" aria-hidden="true"></span>
-        <span class="truncate">{siteConfig.name}</span>
+<footer class="bg-[#1a2e22] text-gray-300">
+  <div class="mx-auto max-w-6xl px-6 py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-block h-px w-6 bg-brand-accent" aria-hidden="true"></span>
+          <span class="font-serif text-xl font-bold text-white">{siteConfig.name}</span>
+        </div>
+        <p class="mt-4 text-sm text-gray-400 max-w-sm leading-relaxed">{siteConfig.footerTagline}</p>
       </div>
-      <p class="mt-3 text-sm text-gray-400">{siteConfig.footerTagline}</p>
-    </div>
 
-    <div>
-      <h3 class="font-semibold text-white">Contact</h3>
-      <p class="mt-2 text-sm">{siteConfig.address.display}</p>
-      {siteConfig.hours.map((h) => (<p class="text-sm">{h.days}: {h.time}</p>))}
-      <a href={siteConfig.phoneHref} class="mt-2 inline-block text-brand-accent hover:underline">{siteConfig.phone}</a>
-    </div>
+      <div>
+        <h3 class="font-semibold text-brand-accent text-sm uppercase tracking-wider">Contact</h3>
+        <div class="mt-3 space-y-2 text-sm">
+          <p>{siteConfig.address.display}</p>
+          {siteConfig.hours.map((h) => (<p class="text-gray-400">{h.days}: {h.time}</p>))}
+          <a href={siteConfig.phoneHref} class="mt-2 inline-block text-brand-accent hover:underline font-medium">{siteConfig.phone}</a>
+        </div>
+      </div>
 
-    <div class="sm:col-span-2 md:col-span-1">
-      <h3 class="font-semibold text-white">Quick Links</h3>
-      <ul class="mt-2 space-y-1 text-sm">
-        <li><a href="/" class="hover:underline">Home</a></li>
-        {siteConfig.navLinks.map((link) => (<li><a href={link.href} class="hover:underline">{link.label}</a></li>))}
-        <li><a href="/privacy" class="hover:underline">Privacy</a></li>
-        <li><a href="/terms" class="hover:underline">Terms</a></li>
-      </ul>
+      <div>
+        <h3 class="font-semibold text-brand-accent text-sm uppercase tracking-wider">Quick Links</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/" class="hover:text-brand-accent transition-colors">Home</a></li>
+          {siteConfig.navLinks.map((link) => (<li><a href={link.href} class="hover:text-brand-accent transition-colors">{link.label}</a></li>))}
+          <li><a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy</a></li>
+          <li><a href="/terms" class="hover:text-brand-accent transition-colors">Terms</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 
   {siteConfig.googleMapsEmbed && (
-    <div class="border-t border-gray-800 w-full [&_iframe]:w-full [&_iframe]:block [&_iframe]:h-56 md:[&_iframe]:h-72" set:html={siteConfig.googleMapsEmbed} />
+    <div class="border-t border-white/10 w-full [&_iframe]:w-full [&_iframe]:block [&_iframe]:h-56 md:[&_iframe]:h-72" set:html={siteConfig.googleMapsEmbed} />
   )}
 
-  <div class="border-t border-gray-800 py-6 text-center text-xs text-gray-500 px-4">
+  <div class="border-t border-white/10 py-6 text-center text-xs text-gray-500 px-4">
     &copy; {year} {siteConfig.copyrightName}. All rights reserved.
   </div>
 </footer>

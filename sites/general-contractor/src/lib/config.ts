@@ -168,7 +168,8 @@ export const siteConfig = {
     ogImage: "/modern-new-interiror.jpg",
   },
 
-  // ── Analytics (set provider + siteId to enable) ──
+  // ── Analytics — to enable Google Analytics, change provider to "ga4" and
+  //    paste your Measurement ID (format: G-XXXXXXXXXX). Also supports "plausible" and "umami". ──
   analytics: {
     provider: "none",
     siteId: "YOUR_ANALYTICS_ID",

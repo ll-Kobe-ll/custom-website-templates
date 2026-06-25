@@ -13,10 +13,10 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
 <Layout canonicalUrl="/">
   <!-- ===== Hero ===== -->
   <section class="relative overflow-hidden bg-gradient-to-br from-teal-50 via-sky-50 to-white" aria-label="Hero">
-    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-accent/20 blur-3xl" aria-hidden="true"></div>
-    <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-primary/10 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-accent/20 blur-3xl" aria-hidden="true" data-parallax="0.12"></div>
+    <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-primary/10 blur-3xl" aria-hidden="true" data-parallax="0.18"></div>
     <div class="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-      <div>
+      <div data-hero>
         <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-brand-primary shadow-sm ring-1 ring-brand-primary/10">{siteConfig.hero.badgeText}</span>
         <h1 class="mt-6 font-display text-5xl md:text-6xl font-extrabold leading-tight text-slate-800">
           {beforeHighlight}<span class="text-brand-primary">{headlineHighlight}</span>{afterHighlight}
@@ -32,7 +32,7 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
           ))}
         </div>
       </div>
-      <div class="relative">
+      <div class="relative" data-animate="right">
         <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-square object-cover rounded-[2.5rem] shadow-2xl shadow-brand-primary/15" loading="eager" decoding="async" />
         <div class="absolute -bottom-5 -left-5 bg-white rounded-3xl shadow-xl px-5 py-4 flex items-center gap-3">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-teal-100 text-brand-primary"><Smile class="h-6 w-6" aria-hidden="true" /></span>
@@ -51,11 +51,11 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
       <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Our Services</span>
       <h2 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800">{siteConfig.servicesHeading}</h2>
       <p class="mt-3 text-slate-500 max-w-2xl mx-auto">{siteConfig.servicesSubheading}</p>
-      <div class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="mt-12 grid gap-8 md:grid-cols-3" data-stagger>
         {siteConfig.services.map((s, i) => {
           const Icon = SERVICE_ICONS[i] ?? Smile;
           return (
-            <article class="group rounded-[2rem] bg-white p-8 text-left shadow-lg shadow-slate-200/60 ring-1 ring-slate-100 hover:-translate-y-1.5 hover:shadow-xl transition">
+            <article data-animate class="group rounded-[2rem] bg-white p-8 text-left shadow-lg shadow-slate-200/60 ring-1 ring-slate-100 hover:-translate-y-1.5 hover:shadow-xl transition">
               <span class="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-teal-100 to-sky-100 text-brand-primary group-hover:scale-110 transition">
                 <Icon class="h-8 w-8" aria-hidden="true" />
               </span>
@@ -73,8 +73,8 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
   <!-- ===== About ===== -->
   <section id="about" class="py-24 px-6 bg-gradient-to-b from-sky-50/60 to-white" aria-label="About">
     <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
-      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-[2.5rem] shadow-xl" loading="lazy" decoding="async" />
-      <div>
+      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-[2.5rem] shadow-xl" loading="lazy" decoding="async" data-animate="left" />
+      <div data-animate="right">
         <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Why Us</span>
         <h2 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">{siteConfig.about.heading}</h2>
         <p class="mt-5 text-slate-500 text-lg leading-relaxed">{siteConfig.about.body}</p>
@@ -94,9 +94,9 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
   <section class="py-24 px-6" aria-label="Your first visit">
     <div class="mx-auto max-w-6xl text-center">
       <h2 class="font-display text-4xl md:text-5xl font-extrabold text-slate-800">{siteConfig.processHeading}</h2>
-      <div class="mt-14 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      <div class="mt-14 grid gap-8 sm:grid-cols-2 md:grid-cols-4" data-stagger>
         {siteConfig.processSteps.map((s) => (
-          <div class="rounded-[2rem] bg-gradient-to-br from-teal-50 to-sky-50 p-7">
+          <div class="rounded-[2rem] bg-gradient-to-br from-teal-50 to-sky-50 p-7" data-animate>
             <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand-primary font-display text-xl font-extrabold shadow-md">{s.n}</span>
             <h3 class="mt-4 font-display font-bold text-slate-800">{s.title}</h3>
             <p class="mt-2 text-slate-500 text-sm leading-relaxed">{s.desc}</p>
@@ -111,9 +111,9 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
     <div class="mx-auto max-w-6xl text-center">
       <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Happy Smiles</span>
       <h2 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800">{siteConfig.testimonialsHeading}</h2>
-      <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <div class="mt-12 grid gap-8 md:grid-cols-2" data-stagger>
         {siteConfig.testimonials.map((t) => (
-          <figure class="rounded-[2rem] bg-white p-8 text-left shadow-lg shadow-slate-200/60 ring-1 ring-slate-100">
+          <figure data-animate class="rounded-[2rem] bg-white p-8 text-left shadow-lg shadow-slate-200/60 ring-1 ring-slate-100">
             <div class="flex gap-1 text-brand-accent" aria-hidden="true">{[1,2,3,4,5].map(() => <Star class="h-4 w-4 fill-current" />)}</div>
             <blockquote class="mt-4 text-slate-600 leading-relaxed">"{t.text}"</blockquote>
             <figcaption class="mt-5 flex items-center gap-3">

@@ -32,19 +32,72 @@
   }
 }
 
-/* ── Scroll-reveal motion (added by the kit's reveal script) ──
-   Only elements the script tags get hidden, and only when the
-   visitor hasn't asked for reduced motion. No JS / reduced motion
-   = everything is visible by default (safe + accessible). */
+/* ============================================================
+   KIT MOTION SYSTEM (bold & dynamic)
+   Driven by the inline script in BaseLayout.astro, which adds the
+   `js` class to <html>. Everything below is gated on BOTH `.js`
+   AND `prefers-reduced-motion: no-preference`, so:
+     • no JS            → everything visible (progressive enhancement)
+     • reduced motion   → everything visible (accessible)
+   Opt in per element with data-attributes:
+     data-hero      → on-load entrance cascade for direct children
+     data-animate   → scroll reveal (up | left | right | scale | fade)
+     data-stagger   → cascades the delay of [data-animate] children
+     data-counter   → number counts up (handled in JS)
+     data-parallax  → translateY on scroll (handled in JS)
+   ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  /* ── Backward-compatible auto-reveal (sections w/o explicit motion) ── */
+  .js [data-reveal] {
     opacity: 0;
     transform: translateY(22px);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
     will-change: opacity, transform;
   }
-  [data-reveal].is-visible {
+  .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
+
+  /* ── Hero entrance cascade (on load) ── */
+  .js [data-hero] > * {
+    opacity: 0;
+    transform: translateY(26px);
+    animation: kitHeroIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .js [data-hero] > *:nth-child(1) { animation-delay: 0.05s; }
+  .js [data-hero] > *:nth-child(2) { animation-delay: 0.16s; }
+  .js [data-hero] > *:nth-child(3) { animation-delay: 0.27s; }
+  .js [data-hero] > *:nth-child(4) { animation-delay: 0.38s; }
+  .js [data-hero] > *:nth-child(5) { animation-delay: 0.49s; }
+  .js [data-hero] > *:nth-child(6) { animation-delay: 0.60s; }
+  .js [data-hero] > *:nth-child(7) { animation-delay: 0.71s; }
+  .js [data-hero] > *:nth-child(8) { animation-delay: 0.82s; }
+  @keyframes kitHeroIn { to { opacity: 1; transform: none; } }
+
+  /* ── Scroll-reveal (directional) ── */
+  .js [data-animate] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .js [data-animate="left"]  { transform: translateX(-48px); }
+  .js [data-animate="right"] { transform: translateX(48px); }
+  .js [data-animate="scale"] { transform: scale(0.92); }
+  .js [data-animate="fade"]  { transform: none; }
+  .js [data-animate].in-view { opacity: 1; transform: none; }
+
+  /* ── Stagger: cascade [data-animate] children of a [data-stagger] ── */
+  .js [data-stagger] [data-animate]:nth-child(1) { transition-delay: 0ms; }
+  .js [data-stagger] [data-animate]:nth-child(2) { transition-delay: 90ms; }
+  .js [data-stagger] [data-animate]:nth-child(3) { transition-delay: 180ms; }
+  .js [data-stagger] [data-animate]:nth-child(4) { transition-delay: 270ms; }
+  .js [data-stagger] [data-animate]:nth-child(5) { transition-delay: 360ms; }
+  .js [data-stagger] [data-animate]:nth-child(6) { transition-delay: 450ms; }
+  .js [data-stagger] [data-animate]:nth-child(7) { transition-delay: 540ms; }
+  .js [data-stagger] [data-animate]:nth-child(8) { transition-delay: 630ms; }
+
+  /* ── Parallax layers (transform set inline by JS) ── */
+  .js [data-parallax] { will-change: transform; }
 }

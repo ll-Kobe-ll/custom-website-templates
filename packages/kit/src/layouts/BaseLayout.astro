@@ -48,29 +48,97 @@ const { config, title, description, canonicalUrl, ogImage, jsonLd = null, noinde
     </a>
     <slot />
 
-    <!-- Kit scroll-reveal: gently fades sections up as they enter view.
-         Skips the hero, anything already on screen, sections that manage
-         their own animations, and visitors who prefer reduced motion. -->
+    <!-- Kit motion system (shared by every site). Adds the `js` class,
+         then runs scroll-reveal, count-up, and parallax. All visual
+         motion is also gated in CSS on prefers-reduced-motion, so this
+         degrades to "everything visible" with no JS or reduced motion. -->
     <script is:inline>
       (function () {
+        var docEl = document.documentElement;
+        docEl.classList.add("js");
+
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!("IntersectionObserver" in window)) return;
+
+        // 1) Scroll-reveal for explicit [data-animate] elements
+        var animated = document.querySelectorAll("[data-animate]");
+        if (animated.length) {
+          var aio = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("in-view"); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+          animated.forEach(function (el) { aio.observe(el); });
+        }
+
+        // 2) Auto-reveal whole sections that opted out (backward compatible)
         var main = document.getElementById("main-content");
-        if (!main || !("IntersectionObserver" in window)) return;
-        var sections = Array.prototype.filter.call(main.children, function (el) {
-          return el.tagName === "SECTION";
-        });
-        var io = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+        if (main) {
+          var sections = Array.prototype.filter.call(main.children, function (el) {
+            return el.tagName === "SECTION";
           });
-        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-        sections.forEach(function (sec, i) {
-          if (i === 0) return;                              // leave the hero alone
-          if (sec.querySelector("[data-animate]")) return;  // site has its own motion
-          if (sec.getBoundingClientRect().top < window.innerHeight) return; // already visible
-          sec.setAttribute("data-reveal", "");
-          io.observe(sec);
-        });
+          var sio = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+          sections.forEach(function (sec, i) {
+            if (i === 0) return;                                            // leave the hero alone
+            if (sec.hasAttribute("data-animate") || sec.querySelector("[data-animate]")) return;
+            if (sec.getBoundingClientRect().top < window.innerHeight) return; // already visible
+            sec.setAttribute("data-reveal", "");
+            sio.observe(sec);
+          });
+        }
+
+        // 3) Count-up for [data-counter] (wrap just the number; keep suffix as a sibling)
+        var counters = document.querySelectorAll("[data-counter]");
+        if (counters.length) {
+          var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var el = e.target;
+              var target = parseInt(el.getAttribute("data-counter") || "0", 10);
+              if (isNaN(target)) { cio.unobserve(el); return; }
+              var startTime = 0;
+              function tick(now) {
+                if (!startTime) startTime = now;
+                var p = Math.min((now - startTime) / 1300, 1);
+                el.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * target));
+                if (p < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+              cio.unobserve(el);
+            });
+          }, { threshold: 0.4 });
+          counters.forEach(function (el) { cio.observe(el); });
+        }
+
+        // 4) Parallax for [data-parallax] (value = speed, default 0.15)
+        var parallax = document.querySelectorAll("[data-parallax]");
+        if (parallax.length) {
+          var ticking = false;
+          var run = function () {
+            var vh = window.innerHeight;
+            for (var i = 0; i < parallax.length; i++) {
+              var el = parallax[i];
+              var rect = el.getBoundingClientRect();
+              if (rect.bottom < -200 || rect.top > vh + 200) continue;
+              var speed = parseFloat(el.getAttribute("data-parallax")) || 0.15;
+              var offset = (rect.top + rect.height / 2 - vh / 2) * -speed;
+              el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+            }
+            ticking = false;
+          };
+          var onScroll = function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(run);
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("resize", onScroll, { passive: true });
+          run();
+        }
       })();
     </script>
   </body>

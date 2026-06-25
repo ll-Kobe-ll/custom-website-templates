@@ -10,7 +10,7 @@ A production-ready **website system** for local businesses: one shared component
 
 - **Config-first** — each site's entire content (copy, services, hours, SEO, etc.) lives in one typed `config.ts`. No hunting through markup.
 - **Shared kit** (`packages/kit`) — SEO head, analytics, blog engine, legal pages, contact form, layout, and motion are built once and reused everywhere.
-- **9 distinct designs** — each niche has its own typography, color system, and layout, not a recolored clone.
+- **9 distinct category templates** — each industry has its own typography, color system, layout, and motion choreography. No two look alike.
 - **Multi-page + SEO out of the box** — Home, Services, About, Contact, Blog, Privacy, Terms, 404, auto sitemap, JSON-LD structured data, Open Graph, and security headers.
 - **Fast & accessible** — static output, scroll-reveal motion that respects `prefers-reduced-motion`, semantic HTML, skip links.
 - **Buyer-friendly** — every site ships with an in-depth setup `README` so a non-developer can launch it.
@@ -19,17 +19,17 @@ A production-ready **website system** for local businesses: one shared component
 
 ## 📦 The catalog (`sites/`)
 
-| Template | Niche | Design language |
+| Template | Category | Design language |
 |---|---|---|
-| `general-contractor` | Remodeling / construction | Clean, bold, video hero |
-| `roofing` | Roofing contractor | Slate + orange, condensed display |
-| `restaurant` | Restaurant / bar | Warm editorial, serif, menu layout |
-| `hair-salon` | Salon / stylist | Minimal boutique, high-fashion serif |
-| `machine-shop` | CNC / machining | Industrial spec-sheet, mono type |
-| `pool-cleaning` | Pool service | Bright, animated, gallery |
-| `plumbing-supply` | Industrial PVF supplier | B2B, deep inventory + product pages |
-| `dental-practice` | Dental office | Soft, rounded, friendly pastels |
-| `hardware-store` | Retail hardware | Sturdy, red/Oswald, department layout |
+| `general-contractor` | **Trades / Home Services** | Split hero, forest green + brass, serif display, alternating service rows |
+| `restaurant` | **Food / Hospitality** | Warm editorial, serif, menu layout, cream backgrounds |
+| `hair-salon` | **Beauty / Personal Care** | Minimal boutique, split hero, plum + rose, high-fashion serif |
+| `dental-practice` | **Health / Medical** | Soft rounded, split hero, teal + sky, gradient blurs, friendly pastels |
+| `hardware-store` | **Retail / Catalog Store** | Red top bar, contained banner hero, bold Oswald uppercase, checklist process |
+| `machine-shop` | **B2B / Industrial** | Industrial spec-sheet, grid patterns, mono type, sharp edges |
+| `fitness-studio` | **Fitness / Wellness** | Centered full-bleed hero, near-black + electric lime, bold energy, urgency CTAs |
+| `real-estate` | **Real Estate / Property** | Gallery-led, navy + gold, serif display, property showcase carousel |
+| `professional-services` | **Professional Services** | Split hero, charcoal/navy + muted gold, vertical timeline, trust-first layout |
 
 ---
 

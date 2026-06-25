@@ -141,6 +141,7 @@ export const siteConfig = {
   },
 
   seo: { ogImage: "/placeholder-wide.svg" },
+  // Google Analytics: change provider to "ga4" and paste your Measurement ID (G-XXXXXXXXXX)
   analytics: { provider: "none", siteId: "YOUR_ANALYTICS_ID" },
   booking: { provider: "none", url: "YOUR_BOOKING_URL", label: "Visit the Store" },
   blog: { enabled: true, heading: "Project Tips", subheading: "Practical how-tos and advice from the people behind the counter." },

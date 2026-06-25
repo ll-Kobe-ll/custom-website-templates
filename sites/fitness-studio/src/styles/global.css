@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --brand-primary: #0a0a0a;
+  --brand-accent:  #a3e635;
+
+  --font-body: "Inter";
+  --font-display: "Archivo";
+
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}

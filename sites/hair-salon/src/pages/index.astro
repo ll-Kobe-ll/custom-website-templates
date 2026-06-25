@@ -13,7 +13,7 @@ const afterHighlight = parts[1] ?? "";
 <Layout canonicalUrl="/">
   <!-- ===== Hero (split) ===== -->
   <section class="mx-auto max-w-6xl px-6 pt-12 md:pt-20 pb-24 grid md:grid-cols-2 gap-12 items-center" aria-label="Hero">
-    <div>
+    <div data-hero>
       <p class="text-brand-accent tracking-[0.3em] uppercase text-xs">{siteConfig.tagline}</p>
       <h1 class="mt-6 font-display text-6xl md:text-8xl leading-[0.95] text-foreground">
         {beforeHighlight}<span class="italic text-brand-primary">{headlineHighlight}</span>{afterHighlight}
@@ -27,9 +27,9 @@ const afterHighlight = parts[1] ?? "";
         {siteConfig.hero.trustBadges.map((b) => (<span>{b.text}</span>))}
       </div>
     </div>
-    <div class="relative">
+    <div class="relative" data-animate="right">
       <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[3/4] object-cover" loading="eager" decoding="async" />
-      <div class="absolute -z-10 -top-6 -right-6 w-2/3 h-2/3 bg-brand-accent/10" aria-hidden="true"></div>
+      <div class="absolute -z-10 -top-6 -right-6 w-2/3 h-2/3 bg-brand-accent/10" aria-hidden="true" data-parallax="0.05"></div>
     </div>
   </section>
 
@@ -41,11 +41,11 @@ const afterHighlight = parts[1] ?? "";
         <h2 class="mt-3 font-display text-5xl md:text-6xl">{siteConfig.servicesHeading}</h2>
         <p class="mt-4 text-stone-500 max-w-xl mx-auto">{siteConfig.servicesSubheading}</p>
       </div>
-      <ol class="mt-14 space-y-0">
+      <ol class="mt-14 space-y-0" data-stagger>
         {siteConfig.services.map((s, i) => {
           const [name, price] = s.title.split("—");
           return (
-            <li class="grid grid-cols-[auto_1fr] gap-x-6 py-7 border-t border-stone-300 last:border-b items-baseline">
+            <li class="grid grid-cols-[auto_1fr] gap-x-6 py-7 border-t border-stone-300 last:border-b items-baseline" data-animate>
               <span class="font-display text-2xl text-brand-accent/60">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <div class="flex items-baseline justify-between gap-4">
@@ -67,7 +67,7 @@ const afterHighlight = parts[1] ?? "";
   <!-- ===== About ===== -->
   <section id="about" class="py-24 px-6" aria-label="About">
     <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
-      <div>
+      <div data-animate="left">
         <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">The Studio</p>
         <h2 class="mt-3 font-display text-5xl md:text-6xl leading-tight">{siteConfig.about.heading}</h2>
         <p class="mt-6 text-stone-500 text-lg leading-relaxed">{siteConfig.about.body}</p>
@@ -80,7 +80,7 @@ const afterHighlight = parts[1] ?? "";
           ))}
         </dl>
       </div>
-      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-square object-cover" loading="lazy" decoding="async" />
+      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-square object-cover" loading="lazy" decoding="async" data-animate="right" />
     </div>
   </section>
 
@@ -88,9 +88,9 @@ const afterHighlight = parts[1] ?? "";
   <section class="py-20 px-6 bg-foreground text-[var(--background)]" aria-label="What to expect">
     <div class="mx-auto max-w-6xl">
       <h2 class="font-display text-4xl md:text-5xl text-center text-[var(--background)]">{siteConfig.processHeading}</h2>
-      <div class="mt-14 grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+      <div class="mt-14 grid gap-10 sm:grid-cols-2 md:grid-cols-4" data-stagger>
         {siteConfig.processSteps.map((s) => (
-          <div class="border-t border-white/20 pt-5">
+          <div class="border-t border-white/20 pt-5" data-animate>
             <span class="font-display text-3xl text-brand-accent">0{s.n}</span>
             <h3 class="mt-2 text-lg tracking-wide">{s.title}</h3>
             <p class="mt-2 text-sm text-stone-400 leading-relaxed">{s.desc}</p>
@@ -105,9 +105,9 @@ const afterHighlight = parts[1] ?? "";
     <div class="mx-auto max-w-5xl text-center">
       <p class="text-brand-accent uppercase tracking-[0.3em] text-xs">Kind Words</p>
       <h2 class="mt-3 font-display text-5xl md:text-6xl">{siteConfig.testimonialsHeading}</h2>
-      <div class="mt-14 grid gap-12 md:grid-cols-2 text-left">
+      <div class="mt-14 grid gap-12 md:grid-cols-2 text-left" data-stagger>
         {siteConfig.testimonials.map((t) => (
-          <figure>
+          <figure data-animate>
             <blockquote class="font-display text-2xl md:text-3xl italic leading-snug text-foreground">“{t.text}”</blockquote>
             <figcaption class="mt-4 text-xs uppercase tracking-[0.2em] text-brand-primary">{t.name}</figcaption>
           </figure>

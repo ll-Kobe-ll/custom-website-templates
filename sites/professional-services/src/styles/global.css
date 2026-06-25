@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@sites/kit/styles/tokens.css";
+
+@source "../../../../packages/kit/src/**/*.{astro,tsx}";
+
+@theme inline {
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+}
+
+:root {
+  --brand-primary: #1c2536;
+  --brand-accent: #a38d5e;
+
+  --font-body: "DM Sans";
+  --font-heading: "Playfair Display";
+  --font-display: "Playfair Display";
+
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}

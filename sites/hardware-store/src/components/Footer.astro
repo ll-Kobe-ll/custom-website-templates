@@ -4,29 +4,33 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="bg-gray-900 text-gray-300">
-  <div class="mx-auto max-w-6xl px-6 py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-    <div>
-      <div class="flex items-center gap-2 font-extrabold text-white">
-        <span class="inline-block h-6 w-6 rounded-md bg-gradient-to-br from-brand-accent to-brand-primary shrink-0" aria-hidden="true"></span>
-        <span class="truncate">{siteConfig.name}</span>
-      </div>
-      <p class="mt-3 text-sm text-gray-400">{siteConfig.footerTagline}</p>
+  <div class="bg-brand-primary py-3 px-6">
+    <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-center gap-x-8 gap-y-1 text-sm text-white">
+      {siteConfig.hours.map((h) => (
+        <span><strong>{h.days}</strong> {h.time}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-2">
+      <span class="font-display text-xl font-bold uppercase tracking-wide text-white">{siteConfig.name}</span>
+      <p class="mt-3 text-sm text-gray-400 max-w-xs">{siteConfig.footerTagline}</p>
     </div>
 
     <div>
-      <h3 class="font-semibold text-white">Contact</h3>
+      <h3 class="font-display font-bold text-white uppercase tracking-wider text-sm">Visit Us</h3>
       <p class="mt-2 text-sm">{siteConfig.address.display}</p>
-      {siteConfig.hours.map((h) => (<p class="text-sm">{h.days}: {h.time}</p>))}
-      <a href={siteConfig.phoneHref} class="mt-2 inline-block text-brand-accent hover:underline">{siteConfig.phone}</a>
+      <a href={siteConfig.phoneHref} class="mt-2 inline-block text-brand-accent hover:underline font-medium">{siteConfig.phone}</a>
     </div>
 
-    <div class="sm:col-span-2 md:col-span-1">
-      <h3 class="font-semibold text-white">Quick Links</h3>
+    <div>
+      <h3 class="font-display font-bold text-white uppercase tracking-wider text-sm">Quick Links</h3>
       <ul class="mt-2 space-y-1 text-sm">
-        <li><a href="/" class="hover:underline">Home</a></li>
-        {siteConfig.navLinks.map((link) => (<li><a href={link.href} class="hover:underline">{link.label}</a></li>))}
-        <li><a href="/privacy" class="hover:underline">Privacy</a></li>
-        <li><a href="/terms" class="hover:underline">Terms</a></li>
+        <li><a href="/" class="hover:text-brand-accent transition-colors">Home</a></li>
+        {siteConfig.navLinks.map((link) => (<li><a href={link.href} class="hover:text-brand-accent transition-colors">{link.label}</a></li>))}
+        <li><a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy</a></li>
+        <li><a href="/terms" class="hover:text-brand-accent transition-colors">Terms</a></li>
       </ul>
     </div>
   </div>
