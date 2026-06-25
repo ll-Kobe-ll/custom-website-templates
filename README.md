@@ -69,6 +69,20 @@ Each site is independently buildable but shares the kit through the workspace, s
 
 ---
 
+## 📋 Included docs
+
+| Document | What it's for |
+|---|---|
+| [`CATALOG.md`](CATALOG.md) | Which template fits which industry, what's included, tech stack |
+| [`RESELLER-GUIDE.md`](RESELLER-GUIDE.md) | Config → deploy walkthrough, pricing guidance, blog/booking/analytics setup |
+| [`DEPLOY-GUIDE.md`](DEPLOY-GUIDE.md) | Step-by-step deploy to Cloudflare Pages or Netlify, custom domains, post-launch checklist |
+| [`CLIENT-INTAKE.md`](CLIENT-INTAKE.md) | Ready-to-send questionnaire for collecting client info (maps 1:1 to config.ts) |
+| [`AI-SETUP-PROMPT.md`](AI-SETUP-PROMPT.md) | Copy-paste prompt for Claude/ChatGPT that generates a complete config.ts from client details |
+| [`LICENSE.md`](LICENSE.md) | Developer/reseller license terms |
+| Per-site `README.md` | In-depth setup guide in each `sites/*/` folder |
+
+---
+
 ## 🚀 Getting started
 
 ```bash

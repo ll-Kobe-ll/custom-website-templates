@@ -63,3 +63,16 @@ Total setup time with content ready: **30–60 minutes** to a live, deployed sit
 - **React islands** — contact form, gallery carousel (hydrated on demand)
 
 Each site builds to a static `dist/` folder deployable anywhere: Cloudflare Pages, Netlify, Vercel, or any static host.
+
+---
+
+## Included tools
+
+Every template purchase includes these docs to speed up client work:
+
+- **[`CLIENT-INTAKE.md`](CLIENT-INTAKE.md)** — ready-to-send questionnaire that collects exactly what you need from a client (maps 1:1 to config.ts)
+- **[`AI-SETUP-PROMPT.md`](AI-SETUP-PROMPT.md)** — copy-paste AI prompt that generates a complete config.ts from client details in 30 seconds
+- **[`DEPLOY-GUIDE.md`](DEPLOY-GUIDE.md)** — step-by-step deploy to Cloudflare Pages or Netlify with custom domains and post-launch checklist
+- **[`RESELLER-GUIDE.md`](RESELLER-GUIDE.md)** — full walkthrough from config to deploy, pricing guidance, and feature setup
+- **2 sample blog posts per template** — SEO-optimized, niche-relevant content ready to publish on day one
+- **Sub-niche presets** — alternate configs for related industries (e.g. trades template includes plumber, electrician, roofer presets)

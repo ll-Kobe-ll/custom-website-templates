@@ -324,4 +324,12 @@ The included `public/_headers` file adds security headers automatically on Cloud
 
 ---
 
+## Speed tools (in the project root)
+
+- **[`CLIENT-INTAKE.md`](../../CLIENT-INTAKE.md)** — send this questionnaire to your client first. Every answer maps to a field in `config.ts`.
+- **[`AI-SETUP-PROMPT.md`](../../AI-SETUP-PROMPT.md)** — paste your client's details into this prompt, feed it to Claude or ChatGPT, and get a finished `config.ts` in 30 seconds.
+- **[`DEPLOY-GUIDE.md`](../../DEPLOY-GUIDE.md)** — step-by-step deploy to Cloudflare Pages or Netlify with custom domains and a post-launch checklist.
+
+---
+
 **That's everything.** One config file, well-named images, paste a key, deploy. If you get stuck, reach out — I'm happy to help you get it live.

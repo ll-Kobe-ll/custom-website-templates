@@ -20,6 +20,25 @@ You customize it by editing **one config file** and swapping images. No coding r
 
 ---
 
+## Included tools
+
+These documents ship with your templates — they're designed to save you time and make client work repeatable:
+
+| Document | What it does |
+|---|---|
+| [`CLIENT-INTAKE.md`](CLIENT-INTAKE.md) | Ready-to-send questionnaire you copy and send to clients. Every answer maps 1:1 to `config.ts` — when they send it back, you fill in the config top to bottom. No guessing. |
+| [`AI-SETUP-PROMPT.md`](AI-SETUP-PROMPT.md) | Copy-paste prompt for Claude or ChatGPT. Fill in client details, paste it in, and the AI generates a complete `config.ts` in 30 seconds. |
+| [`DEPLOY-GUIDE.md`](DEPLOY-GUIDE.md) | Step-by-step deploy to Cloudflare Pages or Netlify with custom domains, SSL, and a post-launch checklist. |
+| [`CATALOG.md`](CATALOG.md) | Which template fits which industry, layout descriptions, and tech stack reference. |
+
+**Recommended workflow:**
+1. Send the client `CLIENT-INTAKE.md` to collect their info
+2. Paste their answers into the `AI-SETUP-PROMPT.md` prompt → get a config.ts
+3. Review the AI output, swap images, paste form/analytics keys
+4. Follow `DEPLOY-GUIDE.md` to go live
+
+---
+
 ## Step-by-step: config → deploy
 
 ### 1. Pick the right template
@@ -173,12 +192,15 @@ Supports `"cal"` (Cal.com), `"calendly"`, or `"none"` (disabled). The booking bu
 
 ## Using Claude / AI to set up a site
 
-You can paste this entire project into Claude and ask it to help. Good prompts:
+**The fast way:** use the ready-made prompt in [`AI-SETUP-PROMPT.md`](AI-SETUP-PROMPT.md). Fill in the client's details, paste it into Claude or ChatGPT, and get a complete `config.ts` back in 30 seconds.
+
+**Other useful prompts** (paste the project into Claude and ask):
 
 - "Walk me through setting up the general-contractor template for a client called [name] in [city]"
 - "Rewrite the config.ts for a plumber called [name] using the trades template"
 - "What do I need to change to deploy this to Cloudflare Pages?"
 - "Write 3 blog posts for a dental practice about [topics]"
+- "Review my config.ts and flag anything I missed or that looks wrong"
 
 The project structure, config type system, and these docs give Claude enough context to guide accurately.
 
