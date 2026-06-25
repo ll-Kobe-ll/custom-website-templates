@@ -33,7 +33,13 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
         </div>
       </div>
       <div class="relative" data-animate="right">
-        <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-square object-cover rounded-[2.5rem] shadow-2xl shadow-brand-primary/15" loading="eager" decoding="async" />
+        {siteConfig.hero.videoUrl ? (
+          <video class="w-full aspect-square object-cover rounded-[2.5rem] shadow-2xl shadow-brand-primary/15" autoplay muted loop playsinline poster={siteConfig.about.image}>
+            <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-square object-cover rounded-[2.5rem] shadow-2xl shadow-brand-primary/15" loading="eager" decoding="async" />
+        )}
         <div class="absolute -bottom-5 -left-5 bg-white rounded-3xl shadow-xl px-5 py-4 flex items-center gap-3">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-teal-100 text-brand-primary"><Smile class="h-6 w-6" aria-hidden="true" /></span>
           <div>

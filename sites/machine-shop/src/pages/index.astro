@@ -14,6 +14,11 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
 <Layout canonicalUrl="/">
   <!-- ===== Hero ===== -->
   <section class="relative bg-slate-950 text-white overflow-hidden" aria-label="Hero">
+    {siteConfig.hero.videoUrl && (
+      <video class="absolute inset-0 h-full w-full object-cover opacity-30" autoplay muted loop playsinline poster={siteConfig.hero.bgImage} aria-hidden="true">
+        <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+      </video>
+    )}
     <div class="absolute inset-0" style={blueprint} aria-hidden="true"></div>
     <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-950/70 to-transparent" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-6xl px-6 py-28 md:py-36" data-hero>

@@ -70,7 +70,8 @@ export const siteConfig = {
       { text: "Fast Quote Turnaround" },
       { text: "Prototype to Production" },
     ],
-    bgImage: "/placeholder-wide.svg",
+    bgImage: "/machine-shop.jpg",
+    videoUrl: "/machine-shop-video.mp4",
   },
 
   // ── Capabilities / Services ────────────────────────────────
@@ -80,12 +81,12 @@ export const siteConfig = {
     {
       title: "CNC Milling",
       desc: "3-, 4-, and 5-axis milling for complex geometries in aluminum, steel, stainless, titanium, and engineering plastics. Tight tolerances held repeatably.",
-      img: "/placeholder-wide.svg",
+      img: "/machine-shop-equipment.jpg",
     },
     {
       title: "CNC Turning",
       desc: "Live-tooling lathe work for precision shafts, bushings, and turned components — single parts through full production runs.",
-      img: "/placeholder-wide.svg",
+      img: "/machine-shop-equipment2.jpg",
     },
     {
       title: "Prototyping & Finishing",
@@ -98,7 +99,7 @@ export const siteConfig = {
   about: {
     heading: "A Shop That Treats Your Parts Like Ours",
     body: "Axis Precision Machining is a family-run shop that pairs modern multi-axis equipment with old-school accountability. We quote fast, communicate clearly, and inspect everything before it ships. Whether you need one prototype or a recurring production run, you get the same attention to tolerance and timeline.",
-    image: "/placeholder-about.svg",
+    image: "/machine-shop.jpg",
     imageAlt: "Machined aluminum parts on a CNC machine bed",
     ctaLabel: "Request a Quote",
   },
@@ -168,11 +169,11 @@ export const siteConfig = {
     type: "LocalBusiness",
     priceRange: "$$",
     areaServed: "Riverton, MI and nationwide shipping",
-    image: "/placeholder-wide.svg",
+    image: "/machine-shop-equipment.jpg",
   },
 
   // ── SEO / OG ──
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/machine-shop-equipment.jpg" },
 
   // ── Analytics — to enable Google Analytics, change provider to "ga4" and
   //    paste your Measurement ID (format: G-XXXXXXXXXX). Also supports "plausible" and "umami". ──

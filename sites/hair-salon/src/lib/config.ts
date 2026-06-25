@@ -70,7 +70,8 @@ export const siteConfig = {
       { text: "Easy Online Booking" },
       { text: "Free Consultations" },
     ],
-    bgImage: "/placeholder-wide.svg",
+    bgImage: "/salon-interior2.jpg",
+    videoUrl: "/salon-video.mp4",
   },
 
   // ── Services ───────────────────────────────────────────────
@@ -110,7 +111,7 @@ export const siteConfig = {
   about: {
     heading: "A Studio Built Around You",
     body: "Lumen Hair Studio is a small, independent team that cares more about how you feel than chasing trends. We take the time to understand your hair, your routine, and your goals — then create a look that's easy to keep up at home. No pressure, no judgment, just great hair.",
-    image: "/placeholder-about.svg",
+    image: "/salon-interior.jpg",
     imageAlt: "Stylist finishing a client's color at a modern salon station",
     ctaLabel: "Book an Appointment",
   },
@@ -180,11 +181,11 @@ export const siteConfig = {
     type: "HairSalon",
     priceRange: "$$",
     areaServed: "Westfield, NC",
-    image: "/placeholder-wide.svg",
+    image: "/salon-interior.jpg",
   },
 
   // ── SEO / OG ──
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/salon-interior.jpg" },
 
   // ── Analytics — to enable Google Analytics, change provider to "ga4" and
   //    paste your Measurement ID (format: G-XXXXXXXXXX). Also supports "plausible" and "umami". ──

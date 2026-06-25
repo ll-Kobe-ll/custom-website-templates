@@ -50,7 +50,8 @@ export const siteConfig = {
       { text: "Certified Trainers" },
       { text: "Open 7 Days" },
     ],
-    bgImage: "/placeholder-wide.svg",
+    bgImage: "/gym-interior.jpg",
+    videoUrl: "/gym-treadmill.mp4",
   },
 
   servicesHeading: "Programs & Classes",
@@ -76,7 +77,7 @@ export const siteConfig = {
   about: {
     heading: "Built for People Who Actually Train",
     body: "Ironclad started in 2017 in a warehouse with a few racks and a whiteboard. We're still coach-owned, still no-frills, and still focused on one thing: helping regular people get stronger. No mirrors, no gimmicks — just good coaching and a crew that shows up.",
-    image: "/placeholder-about.svg",
+    image: "/gym-equipment.jpg",
     imageAlt: "Inside Ironclad Fitness warehouse gym",
     ctaLabel: "Try a Free Class",
   },
@@ -170,10 +171,10 @@ export const siteConfig = {
     type: "HealthClub",
     priceRange: "$$",
     areaServed: "Graystone, CO and surrounding area",
-    image: "/placeholder-wide.svg",
+    image: "/gym-interior.jpg",
   },
 
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/gym-interior.jpg" },
   // Google Analytics: change provider to "ga4" and paste your Measurement ID (G-XXXXXXXXXX)
   analytics: { provider: "none", siteId: "YOUR_ANALYTICS_ID" },
   booking: { provider: "none", url: "YOUR_BOOKING_URL", label: "Book a Class" },

@@ -56,7 +56,8 @@ export const siteConfig = {
       { text: "Open 7 Days" },
       { text: "Local & Independent" },
     ],
-    bgImage: "/placeholder-wide.svg",
+    bgImage: "/hardware-store.jpg",
+    videoUrl: "/nuts-video.mp4",
   },
 
   servicesHeading: "Shop Our Departments",
@@ -82,7 +83,7 @@ export const siteConfig = {
   about: {
     heading: "The Hardware Store You Grew Up With",
     body: "Cornerstone Hardware has anchored Main Street since 1986. We're independent, we stock the odd parts the big boxes don't, and our team would rather spend ten minutes helping you fix it right than sell you something you don't need.",
-    image: "/placeholder-about.svg",
+    image: "/hardware-store-tools.jpg",
     imageAlt: "Inside a friendly neighborhood hardware store",
     ctaLabel: "Come See Us",
   },
@@ -137,10 +138,10 @@ export const siteConfig = {
     type: "HardwareStore",
     priceRange: "$$",
     areaServed: "Millbrook, VT and nearby towns",
-    image: "/placeholder-wide.svg",
+    image: "/hardware-store.jpg",
   },
 
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/hardware-store.jpg" },
   // Google Analytics: change provider to "ga4" and paste your Measurement ID (G-XXXXXXXXXX)
   analytics: { provider: "none", siteId: "YOUR_ANALYTICS_ID" },
   booking: { provider: "none", url: "YOUR_BOOKING_URL", label: "Visit the Store" },

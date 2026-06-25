@@ -50,8 +50,8 @@ export const siteConfig = {
       { text: "Top-Rated on Google" },
       { text: "Free Market Analysis" },
     ],
-    bgImage: "/placeholder-wide.svg",
-    videoUrl: "",
+    bgImage: "/suburban-homes.jpg",
+    videoUrl: "/agent-walking.mp4",
   },
 
   servicesHeading: "How We Help",
@@ -82,8 +82,8 @@ export const siteConfig = {
   galleryHeading: "Recent Sales",
   gallerySubheading: "A selection of homes we've recently helped clients buy and sell in the Eastgate area.",
   gallery: [
-    { src: "/placeholder-wide.svg", alt: "Recently sold home in Lake Hills" },
-    { src: "/placeholder-wide.svg", alt: "New listing in Briarwood" },
+    { src: "/suburban-homes.jpg", alt: "Recently sold home in Lake Hills" },
+    { src: "/suburban-homes2.jpg", alt: "New listing in Briarwood" },
     { src: "/placeholder-wide.svg", alt: "Sold above asking in Maplewood" },
     { src: "/placeholder-wide.svg", alt: "Investment property in downtown Eastgate" },
     { src: "/placeholder-wide.svg", alt: "First-time buyer home in Eastgate" },
@@ -157,10 +157,10 @@ export const siteConfig = {
     type: "RealEstateAgent",
     priceRange: "$$",
     areaServed: "Eastgate, NC and surrounding neighborhoods",
-    image: "/placeholder-wide.svg",
+    image: "/suburban-homes.jpg",
   },
 
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/suburban-homes.jpg" },
   // Google Analytics: change provider to "ga4" and paste your Measurement ID (G-XXXXXXXXXX)
   analytics: { provider: "none", siteId: "YOUR_ANALYTICS_ID" },
   booking: { provider: "none", url: "YOUR_BOOKING_URL", label: "Schedule a Call" },

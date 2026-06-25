@@ -14,7 +14,13 @@ const afterHighlight = parts[1] ?? "";
   <!-- ===== Hero: full-bleed dark, left text, overlaid stat bar ===== -->
   <section class="relative bg-[#0a0a0a] text-white overflow-hidden" aria-label="Hero">
     <div class="absolute inset-0" aria-hidden="true">
-      <img src={siteConfig.hero.bgImage} alt="" class="h-full w-full object-cover opacity-40" data-parallax="0.1" fetchpriority="high" decoding="async" />
+      {siteConfig.hero.videoUrl ? (
+        <video class="h-full w-full object-cover opacity-40" autoplay muted loop playsinline poster={siteConfig.hero.bgImage}>
+          <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={siteConfig.hero.bgImage} alt="" class="h-full w-full object-cover opacity-40" data-parallax="0.1" fetchpriority="high" decoding="async" />
+      )}
       <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-[#0a0a0a]/40"></div>
     </div>
     <div class="relative z-10 mx-auto max-w-6xl px-6 pt-24 pb-0 md:pt-32">

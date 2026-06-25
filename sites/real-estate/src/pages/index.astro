@@ -28,7 +28,13 @@ const SERVICE_IMG_CLASS = [
   <!-- ===== Hero ===== -->
   <section class="relative overflow-hidden bg-gray-900 text-white min-h-[70vh] flex flex-col" aria-label="Hero">
     <div class="absolute inset-0 min-h-[70vh]" aria-hidden="true">
-      <img src={siteConfig.hero.bgImage} alt="" class="w-full h-full object-cover object-center" fetchpriority="high" decoding="async" />
+      {siteConfig.hero.videoUrl ? (
+        <video class="w-full h-full object-cover object-center" autoplay muted loop playsinline poster={siteConfig.hero.bgImage}>
+          <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={siteConfig.hero.bgImage} alt="" class="w-full h-full object-cover object-center" fetchpriority="high" decoding="async" />
+      )}
     </div>
     <div class="absolute inset-0 bg-gradient-to-br from-black/80 via-black/60 to-black/40" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-6xl px-6 py-36 md:py-52">

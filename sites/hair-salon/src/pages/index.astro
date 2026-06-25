@@ -28,7 +28,13 @@ const afterHighlight = parts[1] ?? "";
       </div>
     </div>
     <div class="relative" data-animate="right">
-      <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[3/4] object-cover" loading="eager" decoding="async" />
+      {siteConfig.hero.videoUrl ? (
+        <video class="w-full aspect-[3/4] object-cover" autoplay muted loop playsinline poster={siteConfig.about.image}>
+          <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[3/4] object-cover" loading="eager" decoding="async" />
+      )}
       <div class="absolute -z-10 -top-6 -right-6 w-2/3 h-2/3 bg-brand-accent/10" aria-hidden="true" data-parallax="0.05"></div>
     </div>
   </section>

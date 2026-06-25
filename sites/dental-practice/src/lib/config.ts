@@ -70,7 +70,8 @@ export const siteConfig = {
       { text: "Same-Day Emergencies" },
       { text: "Most Insurance Accepted" },
     ],
-    bgImage: "/placeholder-wide.svg",
+    bgImage: "/dental-xray.jpg",
+    videoUrl: "/white-teeth.mp4",
   },
 
   // ── Services ───────────────────────────────────────────────
@@ -98,7 +99,7 @@ export const siteConfig = {
   about: {
     heading: "Dentistry That Actually Feels Comfortable",
     body: "At Brightleaf Family Dental, we've built a practice around comfort, honesty, and education. We explain your options in plain language, never push unnecessary treatment, and take extra care with nervous patients. From toddlers to grandparents, our team makes going to the dentist something you don't have to dread.",
-    image: "/placeholder-about.svg",
+    image: "/dental-work.jpg",
     imageAlt: "Friendly dentist talking with a patient in a bright modern office",
     ctaLabel: "Book an Appointment",
   },
@@ -168,11 +169,11 @@ export const siteConfig = {
     type: "Dentist",
     priceRange: "$$",
     areaServed: "Cedar Park, TX",
-    image: "/placeholder-wide.svg",
+    image: "/dental-work.jpg",
   },
 
   // ── SEO / OG ──
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/dental-work.jpg" },
 
   // ── Analytics — to enable Google Analytics, change provider to "ga4" and
   //    paste your Measurement ID (format: G-XXXXXXXXXX). Also supports "plausible" and "umami". ──
