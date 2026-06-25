@@ -18,8 +18,8 @@ export const siteConfig = {
   foundedYear: 2009,
 
   // ── Contact ──
-  phone: "(555) 410-2280",
-  phoneHref: "tel:+15554102280",
+  phone: "(555) 555-0120",
+  phoneHref: "tel:+15555550120",
   email: "hello@example.com",
 
   // ── Address ──

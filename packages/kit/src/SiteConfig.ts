@@ -119,6 +119,19 @@ export interface SiteConfig {
   serviceAreaBody?: string;
   serviceAreaCities?: string[];
 
+  /** Optional pricing/plan tiers (memberships, packages, service tiers). */
+  plansHeading?: string;
+  plansSubheading?: string;
+  plans?: {
+    name: string;
+    price: string;
+    period?: string;
+    desc?: string;
+    features: string[];
+    cta?: { label: string; href: string };
+    featured?: boolean;
+  }[];
+
   // ── Schema.org / JSON-LD ──
   schema: {
     type: string;

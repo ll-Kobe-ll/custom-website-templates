@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/lib/config";
 import ContactForm from "@sites/kit/components/ContactForm";
-import { Phone } from "lucide-react";
+import { Phone, ArrowRight, Check, Zap } from "lucide-react";
 
 const { headline, headlineHighlight } = siteConfig.hero;
 const parts = headline.split(headlineHighlight);
@@ -11,107 +11,96 @@ const afterHighlight = parts[1] ?? "";
 ---
 
 <Layout canonicalUrl="/">
-  <!-- ===== Hero ===== -->
-  <section class="relative bg-gray-800 bg-cover bg-center text-white overflow-hidden" style={siteConfig.hero.videoUrl ? "" : `background-image: url('${siteConfig.hero.bgImage}')`} aria-label="Hero">
-    {siteConfig.hero.videoUrl && (
-      <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline poster={siteConfig.hero.bgImage}>
-        <source src={siteConfig.hero.videoUrl} type="video/mp4" />
-      </video>
-    )}
-    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/30" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-6xl px-6 py-28 md:py-40 text-center" data-hero>
-      <span class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-4 py-1.5 text-sm backdrop-blur">
-        <svg class="h-4 w-4 text-brand-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16l-7-3-7 3V4a2 2 0 0 1 2-2z"/></svg>
-        {siteConfig.hero.badgeText}
-      </span>
-      <h1 class="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight drop-shadow-lg">
-        {beforeHighlight}<span class="text-brand-accent">{headlineHighlight}</span>{afterHighlight}
-      </h1>
-      <p class="mx-auto mt-4 md:mt-6 max-w-2xl text-base md:text-xl text-gray-200">{siteConfig.hero.subheadline}</p>
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href={siteConfig.hero.primaryCTA.href} class="w-full sm:w-auto rounded-full bg-brand-accent px-8 py-3 text-lg font-semibold text-white shadow-lg hover:opacity-90 hover:scale-[1.02] transition text-center">{siteConfig.hero.primaryCTA.label}</a>
-        <a href={siteConfig.hero.secondaryCTA.href} class="w-full sm:w-auto rounded-full bg-white/10 ring-1 ring-white/30 px-8 py-3 text-lg font-semibold text-white hover:bg-white/15 transition text-center">{siteConfig.hero.secondaryCTA.label}</a>
+  <!-- ===== Hero: full-bleed dark, left text, overlaid stat bar ===== -->
+  <section class="relative bg-[#0a0a0a] text-white overflow-hidden" aria-label="Hero">
+    <div class="absolute inset-0" aria-hidden="true">
+      <img src={siteConfig.hero.bgImage} alt="" class="h-full w-full object-cover opacity-40" data-parallax="0.1" fetchpriority="high" decoding="async" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-[#0a0a0a]/40"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-6xl px-6 pt-24 pb-0 md:pt-32">
+      <div data-hero class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-brand-accent text-sm font-bold uppercase tracking-[0.2em]">
+          <Zap class="h-4 w-4 fill-brand-accent" aria-hidden="true" />{siteConfig.hero.badgeText}
+        </span>
+        <h1 class="mt-5 font-display text-6xl md:text-8xl uppercase leading-[0.92] tracking-tight">
+          {beforeHighlight}<span class="text-brand-accent">{headlineHighlight}</span>{afterHighlight}
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-gray-300 leading-relaxed">{siteConfig.hero.subheadline}</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 pb-16">
+          <a href={siteConfig.hero.primaryCTA.href} class="inline-flex items-center justify-center gap-2 bg-brand-accent px-8 py-4 text-[#0a0a0a] text-lg font-bold uppercase tracking-wide hover:bg-lime-300 hover:scale-[1.02] transition">
+            {siteConfig.hero.primaryCTA.label} <ArrowRight class="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a href={siteConfig.hero.secondaryCTA.href} class="inline-flex items-center justify-center gap-2 border-2 border-white/30 px-8 py-4 text-lg font-bold uppercase tracking-wide text-white hover:border-brand-accent hover:text-brand-accent transition">
+            {siteConfig.hero.secondaryCTA.label}
+          </a>
+        </div>
       </div>
-      <div class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 max-w-3xl mx-auto">
-        {siteConfig.hero.trustBadges.map((badge) => (
-          <div class="flex items-center justify-center gap-3 rounded-xl bg-white/10 ring-1 ring-white/20 px-4 py-3 backdrop-blur-sm">
-            <svg class="h-5 w-5 text-brand-accent shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16l-7-3-7 3V4a2 2 0 0 1 2-2z"/></svg>
-            <span class="text-sm">{badge.text}</span>
-          </div>
-        ))}
+    </div>
+    <!-- Overlaid stat bar -->
+    <div class="relative z-10 border-t border-white/10 bg-white/5 backdrop-blur-sm">
+      <div class="mx-auto max-w-6xl px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10" data-stagger>
+        {siteConfig.stats.map((stat) => {
+          const num = parseInt(stat.value, 10);
+          const suffix = stat.value.replace(/^[\d.]+/, "");
+          const isNum = !isNaN(num) && /^[\d.]+/.test(stat.value);
+          return (
+            <div class="py-6 px-4 text-center" data-animate>
+              <div class="font-display text-4xl md:text-5xl text-brand-accent">
+                {isNum ? <><span data-counter={num}>0</span>{suffix}</> : stat.value}
+              </div>
+              <div class="mt-1 text-xs uppercase tracking-widest text-gray-400">{stat.label}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- ===== Services ===== -->
-  <section id="services" class="py-20 px-6" aria-label="Services">
-    <div class="mx-auto max-w-6xl text-center">
-      <h2 class="text-3xl md:text-4xl font-bold">{siteConfig.servicesHeading}</h2>
-      <p class="mt-3 text-gray-600">{siteConfig.servicesSubheading}</p>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3 justify-items-center" data-stagger>
-        {siteConfig.services.map((s) => (
-          <article data-animate class="group w-full overflow-hidden rounded-2xl border shadow-sm hover:shadow-lg transition">
-            <div class="h-40 bg-gray-200 bg-center bg-cover group-hover:scale-105 transition-transform" style={`background-image: url('${s.img}')`} aria-hidden="true"></div>
-            <div class="p-6 text-left">
-              <h3 class="text-lg font-semibold text-brand-primary">{s.title}</h3>
-              <p class="mt-2 text-gray-600">{s.desc}</p>
-              <a href="/services" class="mt-4 inline-flex items-center text-brand-primary font-semibold">Learn more →</a>
+  <!-- ===== Programs: bold cards with corner tag + intensity ===== -->
+  <section id="services" class="py-20 px-6 bg-[#0f0f0f] text-white" aria-label="Programs">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-brand-accent text-sm font-bold uppercase tracking-[0.2em]">Train With Us</span>
+          <h2 class="mt-3 font-display text-4xl md:text-5xl uppercase tracking-tight">{siteConfig.servicesHeading}</h2>
+        </div>
+        <a href="/services" class="hidden sm:inline-flex items-center gap-1.5 text-brand-accent font-bold text-sm uppercase tracking-wide hover:gap-3 transition-all shrink-0">All Programs <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3" data-stagger>
+        {siteConfig.services.map((s, i) => (
+          <article data-animate class="group relative overflow-hidden bg-[#161616] border border-white/10 hover:border-brand-accent/50 transition-colors">
+            <div class="absolute top-0 right-0 bg-brand-accent text-[#0a0a0a] font-display text-lg px-3 py-1">0{i + 1}</div>
+            <div class="h-48 overflow-hidden">
+              <img src={s.img} alt={s.title} class="h-full w-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition duration-500" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl uppercase tracking-tight text-white">{s.title}</h3>
+              <p class="mt-3 text-gray-400 text-sm leading-relaxed">{s.desc}</p>
+              <a href="/services" class="mt-5 inline-flex items-center gap-1.5 text-brand-accent font-bold text-sm uppercase tracking-wide hover:gap-3 transition-all">Learn More <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
             </div>
           </article>
         ))}
       </div>
-      <a href="/services" class="mt-10 inline-flex rounded-full ring-1 ring-gray-300 px-6 py-3 font-semibold hover:bg-gray-50 transition">See all services</a>
     </div>
   </section>
 
-  <!-- ===== About ===== -->
-  <section id="about" class="py-20 bg-gray-50" aria-label="About">
-    <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12 items-center">
-      <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full rounded-2xl shadow-md" loading="lazy" decoding="async" data-animate="left" />
-      <div data-animate="right">
-        <h2 class="text-3xl md:text-4xl font-bold">{siteConfig.about.heading}</h2>
-        <p class="mt-4 text-gray-600">{siteConfig.about.body}</p>
-        <dl class="mt-6 grid grid-cols-2 gap-4">
-          {siteConfig.stats.map((stat) => (
-            <div class="rounded-xl border p-4">
-              <dt class="text-sm text-gray-500">{stat.label}</dt>
-              <dd class="text-2xl font-bold truncate">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <a href="/contact" class="mt-6 inline-flex items-center rounded-full bg-brand-primary px-6 py-3 text-white font-semibold hover:opacity-90 transition">{siteConfig.about.ctaLabel}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Process ===== -->
-  <section class="py-20 px-6" aria-label="Our Process">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="text-3xl md:text-4xl font-bold text-center">{siteConfig.processHeading}</h2>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4" data-stagger>
-        {siteConfig.processSteps.map((s) => (
-          <div class="rounded-2xl border p-6 shadow-sm" data-animate>
-            <div class="h-10 w-10 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center font-bold shrink-0">{s.n}</div>
-            <h3 class="mt-4 font-semibold">{s.title}</h3>
-            <p class="mt-2 text-gray-600">{s.desc}</p>
+  <!-- ===== Results / What's Included band ===== -->
+  {siteConfig.trustFeatures && (
+    <section class="py-20 px-6 bg-brand-accent text-[#0a0a0a]" aria-label="What's included">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="font-display text-4xl md:text-5xl uppercase tracking-tight leading-[0.95]">Everything You Need to Get Results</h2>
+            <p class="mt-4 text-[#0a0a0a]/70 text-lg max-w-md">One membership. No add-ons, no upsells. Just show up and we'll handle the rest.</p>
+            <a href="/contact" class="mt-8 inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-8 py-4 font-bold uppercase tracking-wide hover:bg-[#1a1a1a] transition">Start Free <ArrowRight class="h-5 w-5" aria-hidden="true" /></a>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Testimonials ===== -->
-  {!siteConfig.googleReviewsEmbed && (
-    <section id="testimonials" class="py-20 bg-gray-50" aria-label="Testimonials">
-      <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-3xl md:text-4xl font-bold text-center">{siteConfig.testimonialsHeading}</h2>
-        <div class="mt-10 overflow-x-auto [-ms-overflow-style:'none'] [scrollbar-width:'none'] [&::-webkit-scrollbar]:hidden">
-          <div class="flex gap-6 min-w-max px-1 pb-2">
-            {siteConfig.testimonials.map((t) => (
-              <figure class="shrink-0 w-[min(320px,80vw)] md:w-[380px] rounded-2xl border bg-white p-6 shadow-sm flex flex-col">
-                <blockquote class="text-gray-700 italic">"{t.text}"</blockquote>
-                <figcaption class="mt-4 font-semibold text-brand-primary">– {t.name}</figcaption>
-              </figure>
+          <div class="grid sm:grid-cols-2 gap-4" data-stagger>
+            {siteConfig.trustFeatures.map((feat) => (
+              <div data-animate class="bg-[#0a0a0a] text-white p-5">
+                <Check class="h-6 w-6 text-brand-accent" aria-hidden="true" />
+                <p class="mt-3 font-bold uppercase tracking-wide text-sm">{feat.label}</p>
+                <p class="mt-1 text-gray-400 text-sm">{feat.sub}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -119,51 +108,109 @@ const afterHighlight = parts[1] ?? "";
     </section>
   )}
 
-  {siteConfig.googleReviewsEmbed && (
-    <section id="testimonials" class="py-20 px-6 bg-white" aria-label="Google Reviews">
+  <!-- ===== About: split ===== -->
+  <section id="about" class="py-20 px-6 bg-[#0a0a0a] text-white" aria-label="About">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
+      <div data-animate="left" class="relative">
+        <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" />
+        <div class="absolute -bottom-3 -right-3 h-full w-full border-2 border-brand-accent -z-0" aria-hidden="true"></div>
+      </div>
+      <div data-animate="right">
+        <span class="text-brand-accent text-sm font-bold uppercase tracking-[0.2em]">Our Story</span>
+        <h2 class="mt-3 font-display text-4xl md:text-5xl uppercase tracking-tight leading-[0.95]">{siteConfig.about.heading}</h2>
+        <p class="mt-5 text-gray-400 leading-relaxed">{siteConfig.about.body}</p>
+        <a href="/contact" class="mt-8 inline-flex items-center gap-2 border-2 border-white/30 px-7 py-3 font-bold uppercase tracking-wide text-white hover:border-brand-accent hover:text-brand-accent transition">{siteConfig.about.ctaLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Membership pricing tiers ===== -->
+  {siteConfig.plans && (
+    <section id="pricing" class="py-20 px-6 bg-[#0f0f0f] text-white" aria-label="Membership">
       <div class="mx-auto max-w-6xl">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-10">Reviews</h2>
-        <div set:html={siteConfig.googleReviewsEmbed} />
+        <div class="text-center mb-12">
+          <span class="text-brand-accent text-sm font-bold uppercase tracking-[0.2em]">Pricing</span>
+          <h2 class="mt-3 font-display text-4xl md:text-5xl uppercase tracking-tight">{siteConfig.plansHeading}</h2>
+          <p class="mt-3 text-gray-400 max-w-xl mx-auto">{siteConfig.plansSubheading}</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-start" data-stagger>
+          {siteConfig.plans.map((plan) => (
+            <div data-animate class:list={["relative flex flex-col p-8 border", plan.featured ? "bg-brand-accent text-[#0a0a0a] border-brand-accent md:-mt-4 md:mb-4 shadow-2xl shadow-brand-accent/20" : "bg-[#161616] text-white border-white/10"]}>
+              {plan.featured && <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#0a0a0a] text-brand-accent text-xs font-bold uppercase tracking-widest px-4 py-1.5">Most Popular</span>}
+              <h3 class={`font-display text-2xl uppercase tracking-tight ${plan.featured ? "text-[#0a0a0a]" : "text-white"}`}>{plan.name}</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-display text-5xl">{plan.price}</span>
+                {plan.period && <span class={plan.featured ? "text-[#0a0a0a]/60 text-sm" : "text-gray-400 text-sm"}>{plan.period}</span>}
+              </div>
+              {plan.desc && <p class={`mt-3 text-sm ${plan.featured ? "text-[#0a0a0a]/70" : "text-gray-400"}`}>{plan.desc}</p>}
+              <ul class="mt-6 space-y-3 flex-1">
+                {plan.features.map((f) => (
+                  <li class="flex items-start gap-2 text-sm">
+                    <Check class={`h-4 w-4 shrink-0 mt-0.5 ${plan.featured ? "text-[#0a0a0a]" : "text-brand-accent"}`} aria-hidden="true" />
+                    <span class={plan.featured ? "text-[#0a0a0a]" : "text-gray-300"}>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <a href={plan.cta?.href ?? "/contact"} class:list={["mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 font-bold uppercase tracking-wide text-sm transition", plan.featured ? "bg-[#0a0a0a] text-white hover:bg-[#1a1a1a]" : "bg-brand-accent text-[#0a0a0a] hover:bg-lime-300"]}>
+                {plan.cta?.label ?? "Get Started"}
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )}
 
+  <!-- ===== Member results (testimonials) ===== -->
+  <section id="testimonials" class="py-20 px-6 bg-[#0a0a0a] text-white" aria-label="Member results">
+    <div class="mx-auto max-w-6xl">
+      <div class="text-center mb-12">
+        <span class="text-brand-accent text-sm font-bold uppercase tracking-[0.2em]">Real People</span>
+        <h2 class="mt-3 font-display text-4xl md:text-5xl uppercase tracking-tight">{siteConfig.testimonialsHeading}</h2>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+        {siteConfig.testimonials.map((t) => (
+          <figure data-animate class="bg-[#161616] border-l-4 border-brand-accent p-6 flex flex-col">
+            <blockquote class="text-gray-300 text-sm leading-relaxed flex-1">"{t.text}"</blockquote>
+            <figcaption class="mt-5 font-display text-lg uppercase tracking-tight text-brand-accent">{t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ===== FAQ ===== -->
-  <section id="faq" class="py-20 px-6" aria-label="FAQ">
-    <div class="mx-auto max-w-4xl">
-      <h2 class="text-3xl md:text-4xl font-bold text-center">{siteConfig.faqHeading}</h2>
-      <div class="mt-8 divide-y rounded-2xl border">
+  <section id="faq" class="py-20 px-6 bg-[#0f0f0f] text-white" aria-label="FAQ">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="font-display text-4xl md:text-5xl uppercase tracking-tight text-center">{siteConfig.faqHeading}</h2>
+      <div class="mt-10 space-y-3">
         {siteConfig.faq.map((f) => (
-          <details class="group open:bg-gray-50">
-            <summary class="cursor-pointer list-none p-5 font-semibold flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-inset">
+          <details class="group bg-[#161616] border border-white/10">
+            <summary class="cursor-pointer list-none p-5 font-bold uppercase tracking-wide text-sm flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-inset">
               <span>{f.q}</span>
-              <span class="text-gray-400 shrink-0 group-open:rotate-180 transition-transform" aria-hidden="true">⌄</span>
+              <span class="text-brand-accent shrink-0 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <div class="px-5 pb-5 text-gray-600 leading-relaxed">{f.a}</div>
+            <div class="px-5 pb-5 text-gray-400 leading-relaxed text-sm">{f.a}</div>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ===== Contact ===== -->
-  <section id="contact" class="py-24 bg-gradient-to-r from-brand-primary to-brand-accent" aria-label="Contact">
-    <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12 items-start">
-      <ContactForm
-        web3formsKey={siteConfig.web3formsKey}
-        turnstilesiteKey={siteConfig.turnstilesiteKey}
-        businessName={siteConfig.name}
-        services={siteConfig.services.map((s) => s.title)}
-        client:visible
-      />
-      <div class="text-white order-last md:order-first">
-        <h2 class="text-3xl md:text-4xl font-extrabold drop-shadow-sm">{siteConfig.cta.heading}</h2>
-        <p class="mt-3 text-white/90">{siteConfig.cta.subheading}</p>
+  <!-- ===== Contact / Free class CTA ===== -->
+  <section id="contact" class="py-20 px-6 bg-brand-accent text-[#0a0a0a]" aria-label="Contact">
+    <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2 class="font-display text-5xl md:text-6xl uppercase tracking-tight leading-[0.9]">{siteConfig.cta.heading}</h2>
+        <p class="mt-4 text-[#0a0a0a]/70 text-lg max-w-md">{siteConfig.cta.subheading}</p>
         <div class="mt-8 flex flex-col gap-3">
-          <a href={siteConfig.phoneHref} class="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 font-semibold text-brand-primary hover:bg-gray-50 transition w-fit"><Phone class="h-4 w-4" aria-hidden="true" /> Call {siteConfig.phone}</a>
-          <a href={`mailto:${siteConfig.email}`} class="inline-flex items-center rounded-full bg-white/10 ring-1 ring-white/40 px-8 py-3 font-semibold text-white hover:bg-white/15 transition w-fit">Email Us</a>
+          <a href={siteConfig.phoneHref} class="inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-8 py-4 font-bold uppercase tracking-wide hover:bg-[#1a1a1a] transition w-fit"><Phone class="h-5 w-5" aria-hidden="true" /> Call {siteConfig.phone}</a>
+          <div class="flex flex-col gap-1 text-[#0a0a0a]/80 text-sm mt-2">
+            {siteConfig.hours.map((h) => (<div class="flex justify-between max-w-xs border-b border-[#0a0a0a]/15 py-1.5"><span class="font-bold uppercase tracking-wide">{h.days}</span><span>{h.time}</span></div>))}
+          </div>
         </div>
       </div>
+      <ContactForm web3formsKey={siteConfig.web3formsKey} turnstilesiteKey={siteConfig.turnstilesiteKey} businessName={siteConfig.name} services={siteConfig.services.map((s) => s.title)} heading="Claim Your Free Class" submitLabel="Get Started" client:visible />
     </div>
   </section>
 </Layout>

@@ -6,10 +6,10 @@ const details = siteConfig.serviceDetails ?? [];
 ---
 
 <Layout title="Services" description={siteConfig.servicesSubheading} canonicalUrl="/services">
-  <section class="bg-[#0057A8] text-white py-16 px-6">
+  <section class="bg-[#1e3a5f] text-white py-16 px-6">
     <div class="mx-auto max-w-4xl text-center">
       <h1 class="font-serif text-4xl md:text-5xl font-bold">{siteConfig.servicesHeading}</h1>
-      <p class="mt-4 text-green-100">{siteConfig.servicesSubheading}</p>
+      <p class="mt-4 text-stone-200">{siteConfig.servicesSubheading}</p>
     </div>
   </section>
 
@@ -26,25 +26,25 @@ const details = siteConfig.serviceDetails ?? [];
             {details[i]?.features && (
               <ul class="mt-4 space-y-2">
                 {details[i].features.map((f) => (
-                  <li class="flex items-start gap-2 text-sm text-gray-700"><CheckCircle class="h-4 w-4 text-[#0057A8] shrink-0 mt-0.5" aria-hidden="true" />{f}</li>
+                  <li class="flex items-start gap-2 text-sm text-gray-700"><CheckCircle class="h-4 w-4 text-[#1e3a5f] shrink-0 mt-0.5" aria-hidden="true" />{f}</li>
                 ))}
               </ul>
             )}
             {details[i]?.highlight && (
-              <p class="mt-4 border-l-4 border-[#38BDF8] pl-4 text-gray-700 italic text-sm">{details[i].highlight}</p>
+              <p class="mt-4 border-l-4 border-[#c9a84c] pl-4 text-gray-700 italic text-sm">{details[i].highlight}</p>
             )}
-            <a href="/contact" class="mt-5 inline-flex items-center gap-1 text-[#0057A8] font-semibold">Get a free quote <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+            <a href="/contact" class="mt-5 inline-flex items-center gap-1 text-[#1e3a5f] font-semibold">Get a free quote <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="py-16 px-6 bg-gradient-to-br from-[#003580] to-[#0057A8] text-white text-center">
+  <section class="py-16 px-6 bg-gradient-to-br from-[#142540] to-[#1e3a5f] text-white text-center">
     <div class="mx-auto max-w-3xl">
       <h2 class="font-serif text-3xl md:text-4xl font-extrabold">{siteConfig.cta.heading}</h2>
-      <p class="mt-3 text-green-100">{siteConfig.cta.subheading}</p>
-      <a href="/contact" class="mt-8 inline-flex rounded-full bg-white px-8 py-3 font-semibold text-[#0057A8] hover:bg-gray-50 transition">Request a Free Quote</a>
+      <p class="mt-3 text-stone-200">{siteConfig.cta.subheading}</p>
+      <a href="/contact" class="mt-8 inline-flex rounded-full bg-white px-8 py-3 font-semibold text-[#1e3a5f] hover:bg-gray-50 transition">Request a Free Quote</a>
     </div>
   </section>
 </Layout>

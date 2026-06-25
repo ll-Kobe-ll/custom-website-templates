@@ -17,8 +17,8 @@ export const siteConfig = {
   url: "https://example.com",
 
   // ── Contact ────────────────────────────────────────────────
-  phone: "(555) 248-1990",
-  phoneHref: "tel:+15552481990",
+  phone: "(555) 555-0124",
+  phoneHref: "tel:+15555550124",
   email: "hello@example.com",
 
   // ── Address ────────────────────────────────────────────────

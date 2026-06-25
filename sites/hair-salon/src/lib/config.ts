@@ -17,8 +17,8 @@ export const siteConfig = {
   url: "https://example.com",
 
   // ── Contact ────────────────────────────────────────────────
-  phone: "(555) 376-4210",
-  phoneHref: "tel:+15553764210",
+  phone: "(555) 555-0130",
+  phoneHref: "tel:+15555550130",
   email: "hello@example.com",
 
   // ── Address ────────────────────────────────────────────────
@@ -92,6 +92,18 @@ export const siteConfig = {
       desc: "Bond-building repair, deep-conditioning treatments, smoothing services, and hand-tied extensions for length and volume.",
       img: "/placeholder-wide.svg",
     },
+  ],
+
+  // ── Lookbook / Gallery ─────────────────────────────────────
+  galleryHeading: "The Lookbook",
+  gallerySubheading: "A glimpse of recent cuts, color, and transformations from our chairs.",
+  gallery: [
+    { src: "/lookbook-1.svg", alt: "Lived-in balayage" },
+    { src: "/lookbook-2.svg", alt: "Precision bob cut" },
+    { src: "/lookbook-3.svg", alt: "Dimensional blonde color" },
+    { src: "/lookbook-4.svg", alt: "Textured layers and styling" },
+    { src: "/lookbook-5.svg", alt: "Rich brunette gloss" },
+    { src: "/lookbook-6.svg", alt: "Special-occasion updo" },
   ],
 
   // ── About Section ──────────────────────────────────────────

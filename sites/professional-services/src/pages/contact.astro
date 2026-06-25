@@ -12,12 +12,12 @@ import { Phone, MapPin, Mail, Clock } from "lucide-react";
         <h1 class="font-serif text-4xl md:text-5xl font-bold">{siteConfig.cta.heading}</h1>
         <p class="mt-4 text-lg text-gray-600">{siteConfig.cta.subheading}</p>
         <div class="mt-8 space-y-3 text-gray-700">
-          <a href={siteConfig.phoneHref} class="flex items-center gap-3 hover:text-[#006837] transition"><Phone class="h-5 w-5 text-[#006837]" aria-hidden="true" />{siteConfig.phone}</a>
-          <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 hover:text-[#006837] transition"><Mail class="h-5 w-5 text-[#006837]" aria-hidden="true" />{siteConfig.email}</a>
-          <p class="flex items-center gap-3"><MapPin class="h-5 w-5 text-[#006837]" aria-hidden="true" />{siteConfig.address.display}</p>
+          <a href={siteConfig.phoneHref} class="flex items-center gap-3 hover:text-[#1c2536] transition"><Phone class="h-5 w-5 text-[#1c2536]" aria-hidden="true" />{siteConfig.phone}</a>
+          <a href={`mailto:${siteConfig.email}`} class="flex items-center gap-3 hover:text-[#1c2536] transition"><Mail class="h-5 w-5 text-[#1c2536]" aria-hidden="true" />{siteConfig.email}</a>
+          <p class="flex items-center gap-3"><MapPin class="h-5 w-5 text-[#1c2536]" aria-hidden="true" />{siteConfig.address.display}</p>
         </div>
         <div class="mt-8 rounded-2xl border border-stone-200 p-5">
-          <p class="flex items-center gap-2 font-semibold text-gray-900 mb-3"><Clock class="h-4 w-4 text-[#006837]" aria-hidden="true" />Hours</p>
+          <p class="flex items-center gap-2 font-semibold text-gray-900 mb-3"><Clock class="h-4 w-4 text-[#1c2536]" aria-hidden="true" />Hours</p>
           {siteConfig.hours.map((h) => (<div class="flex justify-between py-1 text-sm border-b last:border-0 border-gray-100"><span class="text-gray-500">{h.days}</span><span class="font-medium">{h.time}</span></div>))}
         </div>
       </div>

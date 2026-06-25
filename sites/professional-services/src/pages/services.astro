@@ -7,10 +7,10 @@ const slugs = siteConfig.serviceSlugs ?? [];
 ---
 
 <Layout title="Products" description={siteConfig.servicesSubheading} canonicalUrl="/services">
-  <section class="bg-[#006837] text-white py-16 px-6">
+  <section class="bg-[#1c2536] text-white py-16 px-6">
     <div class="mx-auto max-w-4xl text-center">
       <h1 class="font-serif text-4xl md:text-5xl font-bold">{siteConfig.servicesHeading}</h1>
-      <p class="mt-4 text-green-100">{siteConfig.servicesSubheading}</p>
+      <p class="mt-4 text-stone-200">{siteConfig.servicesSubheading}</p>
       <div class="mt-8 flex flex-wrap justify-center gap-2">
         {siteConfig.services.map((s, i) => (
           <a href={`#${slugs[i] ?? ""}`} class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-4 py-2 text-sm font-medium hover:bg-white/20 transition">{s.title}</a>
@@ -29,32 +29,32 @@ const slugs = siteConfig.serviceSlugs ?? [];
         </div>
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <span class="h-0.5 w-8 bg-[#c8a96e]" aria-hidden="true"></span>
-            <span class="text-[#7D6528] text-sm font-semibold uppercase tracking-widest">0{i + 1} — {s.title}</span>
+            <span class="h-0.5 w-8 bg-[#a38d5e]" aria-hidden="true"></span>
+            <span class="text-[#8a754d] text-sm font-semibold uppercase tracking-widest">0{i + 1} — {s.title}</span>
           </div>
           <h2 class="font-serif text-2xl md:text-3xl font-bold text-gray-900">{s.title}</h2>
           <p class="mt-3 text-gray-600 leading-relaxed">{s.desc}</p>
           {details[i]?.highlight && (
-            <p class="mt-4 border-l-4 border-[#c8a96e] pl-4 text-gray-700 italic text-sm">{details[i].highlight}</p>
+            <p class="mt-4 border-l-4 border-[#a38d5e] pl-4 text-gray-700 italic text-sm">{details[i].highlight}</p>
           )}
           {details[i]?.features && (
             <ul class="mt-5 grid sm:grid-cols-2 gap-2">
               {details[i].features.map((f) => (
-                <li class="flex items-start gap-2 text-sm text-gray-700"><CheckCircle class="h-4 w-4 text-[#006837] shrink-0 mt-0.5" aria-hidden="true" />{f}</li>
+                <li class="flex items-start gap-2 text-sm text-gray-700"><CheckCircle class="h-4 w-4 text-[#1c2536] shrink-0 mt-0.5" aria-hidden="true" />{f}</li>
               ))}
             </ul>
           )}
-          <a href="/contact" class="mt-6 inline-flex items-center gap-1 text-[#006837] font-semibold">Request a quote <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+          <a href="/contact" class="mt-6 inline-flex items-center gap-1 text-[#1c2536] font-semibold">Request a quote <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
         </div>
       </div>
     </section>
   ))}
 
-  <section class="py-16 px-6 bg-gradient-to-br from-[#004d28] to-[#006837] text-white text-center">
+  <section class="py-16 px-6 bg-gradient-to-br from-[#141c2a] to-[#1c2536] text-white text-center">
     <div class="mx-auto max-w-3xl">
       <h2 class="font-serif text-3xl md:text-4xl font-extrabold">{siteConfig.cta.heading}</h2>
-      <p class="mt-3 text-green-100">{siteConfig.cta.subheading}</p>
-      <a href="/contact" class="mt-8 inline-flex rounded-full bg-[#8B7332] px-8 py-3 font-semibold text-white hover:bg-[#7D6528] transition">Request a Quote</a>
+      <p class="mt-3 text-stone-200">{siteConfig.cta.subheading}</p>
+      <a href="/contact" class="mt-8 inline-flex rounded-full bg-[#8a754d] px-8 py-3 font-semibold text-white hover:bg-[#8a754d] transition">Request a Quote</a>
     </div>
   </section>
 </Layout>

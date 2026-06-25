@@ -87,16 +87,21 @@ const afterHighlight = parts[1] ?? "";
     </div>
   </section>
 
-  <!-- ===== Process ===== -->
+  <!-- ===== Process (editorial zigzag) ===== -->
   <section class="py-24 px-6" aria-label="How it works">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="text-4xl md:text-5xl font-extrabold text-center">{siteConfig.processHeading}</h2>
-      <div class="mt-14 grid gap-10 sm:grid-cols-2 md:grid-cols-4" data-stagger>
-        {siteConfig.processSteps.map((s) => (
-          <div class="text-center" data-animate>
-            <span class="font-display text-5xl font-extrabold text-brand-accent/40">0{s.n}</span>
-            <h3 class="mt-3 font-display text-xl font-bold">{s.title}</h3>
-            <p class="mt-2 text-stone-600 text-sm leading-relaxed">{s.desc}</p>
+    <div class="mx-auto max-w-3xl">
+      <div class="text-center">
+        <p class="text-brand-primary uppercase tracking-[0.3em] text-xs">The Experience</p>
+        <h2 class="mt-3 text-4xl md:text-5xl font-extrabold">{siteConfig.processHeading}</h2>
+      </div>
+      <div class="mt-14 space-y-12" data-stagger>
+        {siteConfig.processSteps.map((s, i) => (
+          <div data-animate class={`flex items-start gap-6 ${i % 2 ? "sm:flex-row-reverse sm:text-right" : ""}`}>
+            <span class="font-display text-6xl font-extrabold text-brand-accent/30 leading-none shrink-0">0{s.n}</span>
+            <div>
+              <h3 class="font-display text-2xl font-bold">{s.title}</h3>
+              <p class="mt-2 text-stone-600 leading-relaxed">{s.desc}</p>
+            </div>
           </div>
         ))}
       </div>

@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#e5e7eb"/>
-  <rect x="300" y="240" width="200" height="120" rx="8" fill="#9ca3af"/>
-  <text x="400" y="300" font-family="system-ui,sans-serif" font-size="20" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">[ About Image ]</text>
-  <text x="400" y="330" font-family="system-ui,sans-serif" font-size="13" fill="#9ca3af" text-anchor="middle">Replace with your photo in /public</text>
+  <rect width="800" height="600" fill="#f1f5f9"/>
+  <g transform="translate(400,260)" opacity="0.1" fill="none" stroke="#1e293b" stroke-width="2">
+    <circle r="70"/><circle r="45"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b" transform="rotate(60)"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b" transform="rotate(120)"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b" transform="rotate(180)"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b" transform="rotate(240)"/>
+    <rect x="-6" y="-85" width="12" height="30" rx="3" fill="#1e293b" transform="rotate(300)"/>
+  </g>
+  <text x="400" y="380" font-family="monospace" font-size="14" fill="#1e293b" text-anchor="middle" opacity="0.35">SHOP PHOTO</text>
+  <text x="400" y="403" font-family="monospace" font-size="11" fill="#64748b" text-anchor="middle" opacity="0.3">Replace with your image</text>
 </svg>

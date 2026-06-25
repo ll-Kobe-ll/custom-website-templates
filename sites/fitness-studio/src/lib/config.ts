@@ -106,6 +106,45 @@ export const siteConfig = {
 
   googleReviewsEmbed: "",
 
+  // ── What's included (results / value band) ──
+  trustFeatures: [
+    { label: "Unlimited Classes", sub: "35+ sessions every week" },
+    { label: "Free InBody Scan", sub: "Track real progress monthly" },
+    { label: "Open Gym Access", sub: "Train on your own schedule" },
+    { label: "Coaching Included", sub: "Every class, every rep" },
+  ],
+
+  // ── Membership tiers ──
+  plansHeading: "Membership Options",
+  plansSubheading: "No contracts. No sign-up fees. Cancel anytime. Pick what fits your goals.",
+  plans: [
+    {
+      name: "Class Pass",
+      price: "$15",
+      period: "/ class",
+      desc: "Drop in whenever you want — no commitment.",
+      features: ["Any group class", "No commitment", "Mats & gear provided", "Free first class"],
+      cta: { label: "Get Started", href: "/contact" },
+    },
+    {
+      name: "Unlimited",
+      price: "$129",
+      period: "/ month",
+      desc: "Our most popular plan — train as much as you want.",
+      features: ["Unlimited group classes", "Open gym access", "Free monthly InBody scan", "Member events & community", "Bring-a-friend passes"],
+      cta: { label: "Join Now", href: "/contact" },
+      featured: true,
+    },
+    {
+      name: "Personal Training",
+      price: "$299",
+      period: "/ month",
+      desc: "1-on-1 coaching built around your goals.",
+      features: ["8 private sessions / month", "Custom programming", "Nutrition guidance", "Unlimited group classes", "Priority scheduling"],
+      cta: { label: "Book a Consult", href: "/contact" },
+    },
+  ],
+
   faqHeading: "Common Questions",
   faq: [
     { q: "Do I need to be in shape to start?", a: "No. Every workout is scaled by the coach. We have brand-new beginners and competitive athletes in the same class." },

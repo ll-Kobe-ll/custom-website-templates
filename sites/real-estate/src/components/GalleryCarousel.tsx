@@ -29,7 +29,7 @@ export default function GalleryCarousel({ gallery }: { gallery: readonly Gallery
 
   return (
     <>
-      <div className="relative mt-10 overflow-hidden rounded-2xl shadow-2xl bg-black aspect-[4/3] ring-2 ring-[#38BDF8]/40">
+      <div className="relative mt-10 overflow-hidden rounded-2xl shadow-2xl bg-black aspect-[4/3] ring-2 ring-[#c9a84c]/40">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={slideIndex}
@@ -42,7 +42,7 @@ export default function GalleryCarousel({ gallery }: { gallery: readonly Gallery
             <img
               src={gallery[slideIndex].src}
               alt={gallery[slideIndex].alt}
-              className="w-full h-full object-contain bg-[#001a4d] select-none pointer-events-none"
+              className="w-full h-full object-contain bg-[#0f1c33] select-none pointer-events-none"
               draggable={false}
             />
           </motion.div>
@@ -78,7 +78,7 @@ export default function GalleryCarousel({ gallery }: { gallery: readonly Gallery
             onClick={() => setSlideIndex(i)}
             className={`snap-start shrink-0 w-28 h-20 rounded-lg overflow-hidden border-2 transition-all min-h-[48px] ${
               i === slideIndex
-                ? "border-[#38BDF8] opacity-100 scale-105"
+                ? "border-[#c9a84c] opacity-100 scale-105"
                 : "border-transparent opacity-40 hover:opacity-70"
             }`}
             aria-label={`View: ${img.alt}`}

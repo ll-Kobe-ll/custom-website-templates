@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-  <rect width="800" height="600" fill="#e5e7eb"/>
-  <rect x="300" y="240" width="200" height="120" rx="8" fill="#9ca3af"/>
-  <text x="400" y="300" font-family="system-ui,sans-serif" font-size="20" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">[ About Image ]</text>
-  <text x="400" y="330" font-family="system-ui,sans-serif" font-size="13" fill="#9ca3af" text-anchor="middle">Replace with your photo in /public</text>
+  <rect width="800" height="600" fill="#f8f6f0"/>
+  <g transform="translate(400,250)" opacity="0.1">
+    <rect x="-55" y="-30" width="110" height="80" rx="3" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <polygon points="-65,-30 0,-80 65,-30" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <rect x="-12" y="10" width="24" height="40" rx="2" fill="#1e3a5f" opacity="0.5"/>
+  </g>
+  <text x="400" y="370" font-family="Georgia,serif" font-size="15" fill="#1e3a5f" text-anchor="middle" opacity="0.4">Team Photo</text>
+  <text x="400" y="393" font-family="system-ui,sans-serif" font-size="12" fill="#1e3a5f" text-anchor="middle" opacity="0.25">Replace with your image</text>
 </svg>
