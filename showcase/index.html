@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automated Blueprints — Premium Local-Business Website Templates</title>
+  <meta name="description" content="9 distinct, conversion-ready website templates for local businesses. Build unlimited client sites. Astro + Tailwind, SEO + analytics built in." />
+  <meta property="og:title" content="Automated Blueprints — Premium Website Templates" />
+  <meta property="og:description" content="9 distinct, conversion-ready templates. Build unlimited client sites." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <style>
+    :root{
+      --bg:#0b0d12; --bg2:#11141c; --card:#161a24; --line:#252b38;
+      --txt:#e7eaf0; --muted:#9aa3b2; --accent:#a3e635; --accent2:#38bdf8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;transition:.2s;cursor:pointer;border:none}
+    .btn-primary{background:var(--accent);color:#0a0a0a}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(163,230,53,.4)}
+    .btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+    .logo span{display:inline-block;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+    .nav-links a:hover{color:var(--txt)}
+    @media(max-width:720px){.nav-links{display:none}}
+
+    /* Hero */
+    .hero{padding:90px 0 70px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(circle,rgba(163,230,53,.12),transparent 70%);pointer-events:none}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin-bottom:26px}
+    .hero h1{font-size:clamp(38px,6vw,68px);font-weight:900;line-height:1.05;letter-spacing:-.02em;max-width:900px;margin:0 auto}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero p{color:var(--muted);font-size:clamp(16px,2vw,20px);max-width:620px;margin:24px auto 0}
+    .hero-cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+    .hero-stats{display:flex;gap:40px;justify-content:center;margin-top:54px;flex-wrap:wrap}
+    .hero-stats div{text-align:center}
+    .hero-stats b{display:block;font-size:30px;font-weight:800;color:var(--txt)}
+    .hero-stats span{font-size:13px;color:var(--muted)}
+
+    /* Trust band */
+    .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+    .band .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;padding:20px 24px;font-size:14px;color:var(--muted)}
+    .band b{color:var(--txt)}
+
+    /* Grid */
+    .section{padding:80px 0}
+    .section h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;text-align:center}
+    .section .sub{color:var(--muted);text-align:center;max-width:560px;margin:14px auto 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+    .card:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.4);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+    .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;position:relative}
+    .thumb .cat{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:4px 10px;border-radius:6px;color:#fff}
+    .card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+    .card-body h3{font-size:19px;font-weight:800}
+    .card-body p{color:var(--muted);font-size:14px;margin-top:8px;flex:1}
+    .card-foot{display:flex;gap:10px;margin-top:18px}
+    .card-foot a{flex:1;text-align:center;font-size:14px;font-weight:600;border-radius:9px;padding:10px;border:1px solid var(--line);transition:.2s}
+    .card-foot a.preview{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
+    .card-foot a.preview:hover{filter:brightness(1.08)}
+    .card-foot a.fits:hover{border-color:var(--muted)}
+
+    /* Features */
+    .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+    @media(max-width:900px){.feat{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.feat{grid-template-columns:1fr}}
+    .feat div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+    .feat h4{font-size:15px;font-weight:700;margin-bottom:6px}
+    .feat p{font-size:13px;color:var(--muted)}
+    .feat .ic{font-size:22px;margin-bottom:12px;display:block}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px;margin:50px auto 0}
+    @media(max-width:600px){.pricing{grid-template-columns:1fr}}
+    .price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px}
+    .price.feat-plan{border-color:var(--accent);position:relative}
+    .price.feat-plan::after{content:"BEST VALUE";position:absolute;top:-11px;left:34px;background:var(--accent);color:#0a0a0a;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:6px}
+    .price h3{font-size:18px;font-weight:700;color:var(--muted)}
+    .price .amt{font-size:46px;font-weight:900;margin:8px 0 4px}
+    .price ul{list-style:none;margin:22px 0;display:flex;flex-direction:column;gap:11px}
+    .price li{font-size:14px;color:var(--txt);display:flex;gap:9px}
+    .price li::before{content:"✓";color:var(--accent);font-weight:800}
+    .price .btn{width:100%;justify-content:center;margin-top:6px}
+
+    footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
+    .note{background:#1a1410;border:1px solid #3a2a18;color:#e8c89a;border-radius:10px;padding:14px 18px;font-size:13px;max-width:760px;margin:30px auto 0}
+  </style>
+</head>
+<body>
+
+  <!-- ⚙️ EDIT ME: replace every href="#REPLACE_..." with your live demo URL, and the BUY links with your checkout (Gumroad/Lemon Squeezy/Stripe). -->
+
+  <header>
+    <div class="wrap nav">
+      <div class="logo"><span></span> Automated Blueprints</div>
+      <nav class="nav-links">
+        <a href="#templates">Templates</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary" style="padding:9px 18px;font-size:14px">Get the Bundle</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">For web designers &amp; resellers</span>
+      <h1>9 premium website templates. <em>Unlimited</em> client sites.</h1>
+      <p>Conversion-ready, genuinely distinct designs for every local-business niche. Buy once, deploy for as many clients as you want, keep every dollar.</p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-primary">See Pricing →</a>
+        <a href="#templates" class="btn btn-ghost">Browse Live Demos</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>9</b><span>distinct designs</span></div>
+        <div><b>∞</b><span>client websites</span></div>
+        <div><b>0</b><span>royalties or fees</span></div>
+        <div><b>100%</b><span>config-driven</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <span>⚡ <b>Astro</b> + Tailwind</span>
+      <span>🔍 <b>SEO</b> &amp; schema built in</span>
+      <span>📊 <b>Google Analytics</b> ready</span>
+      <span>✉️ <b>Contact forms</b> + spam protection</span>
+      <span>📝 <b>Blog</b> engine included</span>
+      <span>📱 Fully <b>responsive</b></span>
+    </div>
+  </div>
+
+  <section class="section" id="templates">
+    <div class="wrap">
+      <h2>One template per industry</h2>
+      <p class="sub">Each covers a whole category — swap the included presets to fit any business in that niche.</p>
+      <div class="grid">
+
+        <!-- TRADES -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#2F4538,#1a2e22);color:#B8945F"><span class="cat">Trades / Home Services</span>Ironwood Builders</div>
+          <div class="card-body">
+            <h3>General Contractor</h3>
+            <p>Split hero, forest green + brass, serif headings, alternating service rows. Fits contractors, roofers, plumbers, electricians, HVAC, landscapers.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_general_contractor" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#b45309,#7c2d12);color:#fde68a"><span class="cat">Food / Hospitality</span>The Copper Skillet</div>
+          <div class="card-body">
+            <h3>Restaurant</h3>
+            <p>Warm editorial hero, video background, serif menu layout. Fits restaurants, cafes, bars, bakeries, food trucks, caterers.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_restaurant" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEAUTY -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#8a5a72,#5e3a4d);color:#f0d9e3"><span class="cat">Beauty / Personal Care</span>Lumen Hair Studio</div>
+          <div class="card-body">
+            <h3>Hair Salon</h3>
+            <p>Minimal boutique, split hero, plum + rose, lookbook gallery. Fits salons, spas, barbers, nail studios, estheticians.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_hair_salon" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEDICAL -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#0d9488,#0f766e);color:#cffafe"><span class="cat">Health / Medical</span>Brightleaf Dental</div>
+          <div class="card-body">
+            <h3>Dental Practice</h3>
+            <p>Soft rounded, teal + sky gradients, friendly pastels. Fits dentists, chiropractors, optometrists, PT, vets, clinics.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_dental" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RETAIL -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fde68a"><span class="cat">Retail / Catalog</span>Cornerstone Hardware</div>
+          <div class="card-body">
+            <h3>Hardware Store</h3>
+            <p>Red top bar, contained banner, bold Oswald uppercase, department grid. Fits hardware, garden centers, pet &amp; specialty retail.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_hardware" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- B2B -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#1e293b,#0f172a);color:#f59e0b"><span class="cat">B2B / Industrial</span>Axis Precision</div>
+          <div class="card-body">
+            <h3>Machine Shop</h3>
+            <p>Industrial spec-sheet, blueprint grid, monospace, sharp edges. Fits machine shops, fabricators, distributors, manufacturers.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_machine_shop" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FITNESS -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#0a0a0a,#1a1a1a);color:#a3e635"><span class="cat">Fitness / Wellness</span>Ironclad Fitness</div>
+          <div class="card-body">
+            <h3>Fitness Studio</h3>
+            <p>Bold dark hero, electric lime, membership tiers, results section. Fits gyms, yoga, CrossFit, pilates, martial arts, trainers.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_fitness" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- REAL ESTATE -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#13294b);color:#c9a84c"><span class="cat">Real Estate / Property</span>Harmon Realty</div>
+          <div class="card-body">
+            <h3>Real Estate</h3>
+            <p>Gallery-led, navy + gold, serif display, property showcase. Fits agents, brokerages, property managers, mortgage brokers.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_real_estate" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFESSIONAL -->
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#1c2536,#0f1520);color:#a38d5e"><span class="cat">Professional Services</span>Whitfield &amp; Assoc.</div>
+          <div class="card-body">
+            <h3>Professional Services</h3>
+            <p>Split hero, charcoal + muted gold, vertical timeline, trust-first. Fits law firms, accountants, consultants, advisors, agencies.</p>
+            <div class="card-foot">
+              <a class="preview" href="#REPLACE_professional" target="_blank">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Everything's already built in</h2>
+      <p class="sub">No plugins to wire up. Edit one config file, swap the images, deploy.</p>
+      <div class="feat">
+        <div><span class="ic">🎯</span><h4>Config-driven</h4><p>One file controls all content — copy, services, hours, SEO. No hunting through code.</p></div>
+        <div><span class="ic">🔍</span><h4>SEO complete</h4><p>Meta tags, Open Graph, JSON-LD schema, sitemap, robots.txt — automatic.</p></div>
+        <div><span class="ic">📊</span><h4>Analytics ready</h4><p>Paste a GA4 ID and it fires. Plausible &amp; Umami supported too.</p></div>
+        <div><span class="ic">✉️</span><h4>Contact + booking</h4><p>Working contact form, spam protection, optional Cal.com/Calendly.</p></div>
+        <div><span class="ic">📝</span><h4>Blog engine</h4><p>Markdown blog with typography styling — great for SEO content.</p></div>
+        <div><span class="ic">⚡</span><h4>Fast &amp; animated</h4><p>Static output, scroll animations, count-ups, parallax — all accessible.</p></div>
+        <div><span class="ic">🧩</span><h4>Niche presets</h4><p>Each template ships ready-made config variants for sub-niches.</p></div>
+        <div><span class="ic">📖</span><h4>Full docs</h4><p>Step-by-step setup guide per template. Build a site in under an hour.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <h2>Simple, honest pricing</h2>
+      <p class="sub">One purchase. Build for unlimited clients. No royalties, ever.</p>
+      <div class="pricing">
+        <div class="price">
+          <h3>Single Template</h3>
+          <div class="amt">$247</div>
+          <span style="color:var(--muted);font-size:14px">one template, your pick</span>
+          <ul>
+            <li>Any one industry template</li>
+            <li>Unlimited client websites</li>
+            <li>All sub-niche presets</li>
+            <li>Full setup documentation</li>
+            <li>Free updates</li>
+          </ul>
+          <a href="#REPLACE_BUY_SINGLE" class="btn btn-ghost">Buy a Template</a>
+        </div>
+        <div class="price feat-plan">
+          <h3>The Full Bundle</h3>
+          <div class="amt">$1,497</div>
+          <span style="color:var(--muted);font-size:14px">all 9 templates + extras</span>
+          <ul>
+            <li><b>All 9 industry templates</b></li>
+            <li>Unlimited client websites</li>
+            <li>Every sub-niche preset</li>
+            <li>Reseller guide + client docs</li>
+            <li>Priority support + lifetime updates</li>
+          </ul>
+          <a href="#REPLACE_BUY_BUNDLE" class="btn btn-primary">Get the Bundle</a>
+        </div>
+      </div>
+      <div class="note">💡 <b>Why it pays for itself:</b> resellers charge clients $1,500–5,000 per website. One template covers your cost on your first client — every site after that is profit.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © <span id="yr"></span> Automated Blueprints. Built with Astro + Tailwind. &nbsp;·&nbsp; Developer license — build unlimited client sites.
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

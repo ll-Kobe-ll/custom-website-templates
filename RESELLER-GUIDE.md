@@ -197,6 +197,16 @@ The project structure, config type system, and these docs give Claude enough con
 
 ---
 
+## Favicon & social-share (OG) image
+
+**Favicon** — each template ships with a branded `public/favicon.svg` (the business monogram in the brand color). To rebrand for a client, edit that SVG: change the `fill` color and the letter, or drop in the client's logo as `favicon.svg`. Modern browsers render SVG favicons directly.
+
+**Social-share image (Open Graph)** — this is the picture that appears when the site's link is shared on Facebook, iMessage, LinkedIn, etc. It's set by `seo.ogImage` in `config.ts`, which points at the hero image by default.
+
+> ⚠️ **Important:** social platforms do **not** render SVG OG images — they require a **PNG or JPG, 1200×630**. The easiest path: once you add a real hero **photo** (a `.jpg`), point `seo.ogImage` at it. A good hero photo doubles as a great share image with zero extra work. If you want a designed share card instead, make a 1200×630 PNG and set `ogImage` to it.
+
+---
+
 ## File structure reference
 
 ```
