@@ -149,7 +149,13 @@ const SERVICE_IMG_CLASS = [
   <section id="about" class="py-20 bg-stone-50" aria-label="About">
     <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-14 items-center">
       <div data-animate class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gray-100">
-        <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full h-full object-cover rounded-2xl shadow-xl" loading="lazy" decoding="async" />
+        {siteConfig.about.videoUrl ? (
+          <video class="w-full h-full object-cover rounded-2xl shadow-xl" autoplay muted loop playsinline poster={siteConfig.about.image}>
+            <source src={siteConfig.about.videoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full h-full object-cover rounded-2xl shadow-xl" loading="lazy" decoding="async" />
+        )}
         <div class="absolute -bottom-4 -right-4 h-24 w-24 rounded-2xl bg-[#1e3a5f]/10 -z-10" aria-hidden="true"></div>
       </div>
       <div>

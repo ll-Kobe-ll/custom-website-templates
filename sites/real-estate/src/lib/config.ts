@@ -60,22 +60,22 @@ export const siteConfig = {
     {
       title: "Buying a Home",
       desc: "From first showing to closing day — we help you find the right property, negotiate the best price, and handle every detail so you can focus on moving in.",
-      img: "/placeholder-wide.svg",
+      img: "/checking-out-house.jpg",
     },
     {
       title: "Selling Your Home",
       desc: "Professional staging advice, professional photography, strategic pricing, and aggressive marketing to get your home sold fast and for top dollar.",
-      img: "/placeholder-wide.svg",
+      img: "/house-sold.jpg",
     },
     {
       title: "Investment Properties",
       desc: "Market analysis, rental yield projections, and deal sourcing for investors looking to build wealth through Eastgate real estate.",
-      img: "/placeholder-wide.svg",
+      img: "/house-sold2.jpg",
     },
     {
       title: "Free Market Analysis",
       desc: "Wondering what your home is worth? We provide a complimentary, data-driven market analysis — no obligation, no pressure.",
-      img: "/placeholder-wide.svg",
+      img: "/suburban-homes2.jpg",
     },
   ],
 
@@ -84,16 +84,17 @@ export const siteConfig = {
   gallery: [
     { src: "/suburban-homes.jpg", alt: "Recently sold home in Lake Hills" },
     { src: "/suburban-homes2.jpg", alt: "New listing in Briarwood" },
-    { src: "/placeholder-wide.svg", alt: "Sold above asking in Maplewood" },
-    { src: "/placeholder-wide.svg", alt: "Investment property in downtown Eastgate" },
-    { src: "/placeholder-wide.svg", alt: "First-time buyer home in Eastgate" },
+    { src: "/house-sold.jpg", alt: "Sold above asking in Maplewood" },
+    { src: "/house-sold2.jpg", alt: "Investment property in downtown Eastgate" },
+    { src: "/checking-out-house.jpg", alt: "First-time buyer home in Eastgate" },
   ],
 
   about: {
     heading: "Local Agents. Real Results.",
     body: "Harmon Realty Group has been helping families buy and sell homes in Eastgate since 2012. We're not a franchise — we're a small team that lives here, knows every neighborhood, and treats every client like a neighbor. Over 300 homes closed and counting.",
-    image: "/placeholder-about.svg",
-    imageAlt: "Harmon Realty Group team photo",
+    image: "/house-keys.jpg",
+    imageAlt: "Keys handed over at a successful home closing",
+    videoUrl: "/agent-selling.mp4",
     ctaLabel: "Meet the Team",
   },
 

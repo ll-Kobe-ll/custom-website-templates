@@ -91,16 +91,26 @@ export const siteConfig = {
     {
       title: "Prototyping & Finishing",
       desc: "Rapid prototypes, design-for-manufacturing feedback, plus deburring, anodizing, plating, and inspection coordination.",
-      img: "/placeholder-wide.svg",
+      img: "/cnc-finished-product.jpg",
     },
+  ],
+
+  // ── Gallery ─────────────────────────────────────────────────
+  galleryHeading: "The Shop Floor",
+  gallerySubheading: "Multi-axis equipment, finished parts, and the workspace behind every job.",
+  gallery: [
+    { src: "/machine-shop.jpg", alt: "Machine shop floor with CNC equipment" },
+    { src: "/machine-shop-equipment.jpg", alt: "CNC milling machine running a part" },
+    { src: "/machine-shop-equipment2.jpg", alt: "CNC turning center with live tooling" },
+    { src: "/cnc-finished-product.jpg", alt: "Finished precision-machined components" },
   ],
 
   // ── About Section ──────────────────────────────────────────
   about: {
     heading: "A Shop That Treats Your Parts Like Ours",
     body: "Axis Precision Machining is a family-run shop that pairs modern multi-axis equipment with old-school accountability. We quote fast, communicate clearly, and inspect everything before it ships. Whether you need one prototype or a recurring production run, you get the same attention to tolerance and timeline.",
-    image: "/machine-shop.jpg",
-    imageAlt: "Machined aluminum parts on a CNC machine bed",
+    image: "/cnc-finished-product.jpg",
+    imageAlt: "Precision-machined CNC parts ready for inspection",
     ctaLabel: "Request a Quote",
   },
 

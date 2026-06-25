@@ -65,6 +65,30 @@ const blueprint = "background-image: linear-gradient(rgba(148,163,184,0.12) 1px,
     </div>
   </section>
 
+  <!-- ===== Shop Floor Gallery ===== -->
+  {siteConfig.gallery && (
+    <section id="gallery" class="py-24 px-6 bg-slate-100" aria-label="Gallery">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex items-end justify-between gap-6 border-b-2 border-slate-900 pb-5 mb-10">
+          <div>
+            <p class="font-mono text-brand-primary text-xs uppercase tracking-widest">// Gallery</p>
+            <h2 class="mt-2 font-display text-4xl md:text-5xl font-bold">{siteConfig.galleryHeading}</h2>
+          </div>
+          <p class="hidden md:block max-w-sm text-slate-500 text-sm">{siteConfig.gallerySubheading}</p>
+        </div>
+        <div class="grid gap-px bg-slate-300 sm:grid-cols-2 border border-slate-300" data-stagger>
+          {siteConfig.gallery.map((img) => (
+            <figure data-animate class="group overflow-hidden bg-[var(--background)]">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src={img.src} alt={img.alt} class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" loading="lazy" decoding="async" />
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- ===== Spec / stats table ===== -->
   <section class="py-20 px-6 bg-slate-950 text-white" aria-label="Specifications">
     <div class="mx-auto max-w-6xl">

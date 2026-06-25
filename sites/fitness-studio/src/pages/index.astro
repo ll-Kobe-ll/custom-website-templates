@@ -118,7 +118,13 @@ const afterHighlight = parts[1] ?? "";
   <section id="about" class="py-20 px-6 bg-[#0a0a0a] text-white" aria-label="About">
     <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
       <div data-animate="left" class="relative">
-        <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" />
+        {siteConfig.about.videoUrl ? (
+          <video class="w-full aspect-[4/3] object-cover" autoplay muted loop playsinline poster={siteConfig.about.image}>
+            <source src={siteConfig.about.videoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={siteConfig.about.image} alt={siteConfig.about.imageAlt} class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" />
+        )}
         <div class="absolute -bottom-3 -right-3 h-full w-full border-2 border-brand-accent -z-0" aria-hidden="true"></div>
       </div>
       <div data-animate="right">

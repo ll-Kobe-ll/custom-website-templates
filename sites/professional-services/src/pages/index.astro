@@ -38,7 +38,13 @@ const TRUST_ICONS = [Shield, FlaskConical, Star, Truck];
         </div>
       </div>
       <div class="relative hidden md:block">
-        <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-xl shadow-2xl ring-1 ring-white/10" fetchpriority="high" decoding="async" />
+        {siteConfig.hero.videoUrl ? (
+          <video class="w-full aspect-[4/3] object-cover rounded-xl shadow-2xl ring-1 ring-white/10" autoplay muted loop playsinline poster={siteConfig.hero.bgImage}>
+            <source src={siteConfig.hero.videoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-xl shadow-2xl ring-1 ring-white/10" fetchpriority="high" decoding="async" />
+        )}
       </div>
     </div>
     <div class="border-t border-white/10">

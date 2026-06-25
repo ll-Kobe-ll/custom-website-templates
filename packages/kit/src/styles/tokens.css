@@ -100,4 +100,10 @@
 
   /* ── Parallax layers (transform set inline by JS) ── */
   .js [data-parallax] { will-change: transform; }
+
+  /* ── Autoplay videos: hidden until playing, then fade in.
+     Kills the poster→first-frame "snap". JS adds .is-playing on start
+     (with a timeout fallback so the video can never stay hidden). ── */
+  .js video[autoplay] { opacity: 0; transition: opacity 0.6s ease-out; }
+  .js video[autoplay].is-playing { opacity: 1; }
 }

@@ -84,6 +84,8 @@ export interface SiteConfig {
     image: string;
     imageAlt: string;
     ctaLabel: string;
+    /** Optional: show an autoplaying video here instead of the image (image becomes the poster). */
+    videoUrl?: string;
   };
 
   // ── Stats / Process / Testimonials / FAQ ──

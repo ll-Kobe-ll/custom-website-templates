@@ -111,7 +111,13 @@ const afterHighlight = parts[1] ?? "";
           ))}
         </dl>
       </div>
-      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-square object-cover" loading="lazy" decoding="async" data-animate="right" />
+      {siteConfig.about.videoUrl ? (
+        <video class="w-full aspect-square object-cover" autoplay muted loop playsinline poster={siteConfig.hero.bgImage} data-animate="right">
+          <source src={siteConfig.about.videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-square object-cover" loading="lazy" decoding="async" data-animate="right" />
+      )}
     </div>
   </section>
 

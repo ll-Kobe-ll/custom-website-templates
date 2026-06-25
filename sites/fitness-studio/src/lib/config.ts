@@ -60,17 +60,17 @@ export const siteConfig = {
     {
       title: "Group Fitness Classes",
       desc: "HIIT, strength circuits, kettlebells, and conditioning — led by a coach, scaled to every level. 45 minutes, no wasted time.",
-      img: "/placeholder-wide.svg",
+      img: "/group-training.jpg",
     },
     {
       title: "Personal Training",
       desc: "One-on-one programming, form coaching, and accountability from a certified trainer. Packages start at 2x/week.",
-      img: "/placeholder-wide.svg",
+      img: "/personal-trainer.jpg",
     },
     {
       title: "Open Gym & Recovery",
       desc: "Full access to racks, platforms, cardio, and a recovery zone with foam rollers and stretching space. Train on your schedule.",
-      img: "/placeholder-wide.svg",
+      img: "/gym-training-recovery.jpg",
     },
   ],
 
@@ -79,6 +79,7 @@ export const siteConfig = {
     body: "Ironclad started in 2017 in a warehouse with a few racks and a whiteboard. We're still coach-owned, still no-frills, and still focused on one thing: helping regular people get stronger. No mirrors, no gimmicks — just good coaching and a crew that shows up.",
     image: "/gym-equipment.jpg",
     imageAlt: "Inside Ironclad Fitness warehouse gym",
+    videoUrl: "/gym-machines.mp4",
     ctaLabel: "Try a Free Class",
   },
 

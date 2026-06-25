@@ -105,6 +105,28 @@ const afterHighlight = parts[1] ?? "";
     </div>
   </section>
 
+  <!-- ===== Gallery (browse the aisles) ===== -->
+  {siteConfig.gallery && (
+    <section id="gallery" class="py-16 px-6 bg-gray-50" aria-label="Gallery">
+      <div class="mx-auto max-w-6xl">
+        <div class="text-center mb-10">
+          <h2 class="font-display text-3xl md:text-4xl font-bold uppercase tracking-tight text-gray-900">{siteConfig.galleryHeading}</h2>
+          <p class="mt-2 text-gray-500">{siteConfig.gallerySubheading}</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+          {siteConfig.gallery.map((img) => (
+            <figure data-animate class="group overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
+              <div class="h-1 bg-brand-primary" aria-hidden="true"></div>
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src={img.src} alt={img.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- ===== Process (checklist style) ===== -->
   <section class="py-16 px-6 bg-gray-50" aria-label="Why Shop Local">
     <div class="mx-auto max-w-4xl">

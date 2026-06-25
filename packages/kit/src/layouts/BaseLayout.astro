@@ -139,6 +139,19 @@ const { config, title, description, canonicalUrl, ogImage, jsonLd = null, noinde
           window.addEventListener("resize", onScroll, { passive: true });
           run();
         }
+
+        // 5) Autoplay videos fade in once they actually start, so the poster
+        //    image never visibly snaps to the first video frame.
+        var vids = document.querySelectorAll("video[autoplay]");
+        for (var vi = 0; vi < vids.length; vi++) {
+          (function (v) {
+            var show = function () { v.classList.add("is-playing"); };
+            if (v.readyState >= 3) show();
+            v.addEventListener("playing", show);
+            v.addEventListener("loadeddata", show);
+            setTimeout(show, 1500); // fallback so the video never stays hidden
+          })(vids[vi]);
+        }
       })();
     </script>
   </body>

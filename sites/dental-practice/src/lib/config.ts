@@ -81,17 +81,17 @@ export const siteConfig = {
     {
       title: "Preventive & Family Care",
       desc: "Routine cleanings, exams, digital X-rays, sealants, and kids' dentistry to keep every smile healthy for the long run.",
-      img: "/placeholder-wide.svg",
+      img: "/teeth-cleaning.jpg",
     },
     {
       title: "Cosmetic & Restorative",
       desc: "Professional whitening, veneers, tooth-colored fillings, crowns, and clear aligners to restore function and confidence.",
-      img: "/placeholder-wide.svg",
+      img: "/teeth-checkup.jpg",
     },
     {
       title: "Emergency Dental Care",
       desc: "Toothaches, chips, and lost crowns happen. We reserve same-day appointments to get you out of pain quickly.",
-      img: "/placeholder-wide.svg",
+      img: "/teeth-cleaning2.jpg",
     },
   ],
 
@@ -100,6 +100,7 @@ export const siteConfig = {
     heading: "Dentistry That Actually Feels Comfortable",
     body: "At Brightleaf Family Dental, we've built a practice around comfort, honesty, and education. We explain your options in plain language, never push unnecessary treatment, and take extra care with nervous patients. From toddlers to grandparents, our team makes going to the dentist something you don't have to dread.",
     image: "/dental-work.jpg",
+    videoUrl: "/dental-repair.mp4",
     imageAlt: "Friendly dentist talking with a patient in a bright modern office",
     ctaLabel: "Book an Appointment",
   },

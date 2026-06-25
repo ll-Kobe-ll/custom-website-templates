@@ -50,8 +50,8 @@ export const siteConfig = {
       { text: "20+ Years Experience" },
       { text: "Locally Trusted" },
     ],
-    bgImage: "/placeholder-wide.svg",
-    videoUrl: "",
+    bgImage: "/law-office.jpg",
+    videoUrl: "/law-office-video.mp4",
   },
 
   servicesHeading: "Practice Areas",
@@ -60,22 +60,22 @@ export const siteConfig = {
     {
       title: "Estate Planning & Probate",
       desc: "Wills, trusts, powers of attorney, and probate administration — protecting your family and your legacy with a plan that actually works.",
-      img: "/placeholder-wide.svg",
+      img: "/papers-signed.jpg",
     },
     {
       title: "Business Law",
       desc: "Entity formation, contracts, partnership agreements, and ongoing counsel for small businesses that need a lawyer they can call.",
-      img: "/placeholder-wide.svg",
+      img: "/law-office.jpg",
     },
     {
       title: "Real Estate Closings",
       desc: "Residential and commercial closings, title review, and contract negotiation — making sure the deal goes smoothly from offer to keys.",
-      img: "/placeholder-wide.svg",
+      img: "/house-keys.jpg",
     },
     {
       title: "Civil Litigation",
       desc: "Contract disputes, property disputes, and business disagreements — we work to resolve them efficiently, in or out of court.",
-      img: "/placeholder-wide.svg",
+      img: "/court-room.jpg",
     },
   ],
 
@@ -103,7 +103,7 @@ export const siteConfig = {
   about: {
     heading: "Straightforward Counsel from Attorneys Who Listen",
     body: "Whitfield & Associates has been a trusted part of the Ridgeway legal community since 2005. We're a small firm by choice — it means every client gets direct access to an experienced attorney, not a paralegal reading from a script. We explain the law in plain English and give you honest advice, even when it's not what you want to hear.",
-    image: "/placeholder-about.svg",
+    image: "/client-consultation.jpg",
     imageAlt: "Whitfield & Associates office building",
     ctaLabel: "Schedule a Consultation",
   },
@@ -163,10 +163,10 @@ export const siteConfig = {
     type: "LegalService",
     priceRange: "$$",
     areaServed: "Ridgeway, VA and surrounding area",
-    image: "/placeholder-wide.svg",
+    image: "/law-office.jpg",
   },
 
-  seo: { ogImage: "/placeholder-wide.svg" },
+  seo: { ogImage: "/law-office.jpg" },
   // Google Analytics: change provider to "ga4" and paste your Measurement ID (G-XXXXXXXXXX)
   analytics: { provider: "none", siteId: "YOUR_ANALYTICS_ID" },
   booking: { provider: "none", url: "YOUR_BOOKING_URL", label: "Book a Consultation" },

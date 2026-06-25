@@ -81,17 +81,17 @@ export const siteConfig = {
     {
       title: "Cuts & Styling — from $45",
       desc: "Precision cuts for all hair types, blowouts, and special-occasion styling. Includes a wash, consultation, and finish.",
-      img: "/placeholder-wide.svg",
+      img: "/hair-trim.jpg",
     },
     {
       title: "Color & Balayage — from $95",
       desc: "Dimensional color, lived-in balayage, root touch-ups, and gloss treatments using gentle, high-quality color lines.",
-      img: "/placeholder-wide.svg",
+      img: "/hair-coloring.jpg",
     },
     {
       title: "Treatments & Extensions — from $60",
       desc: "Bond-building repair, deep-conditioning treatments, smoothing services, and hand-tied extensions for length and volume.",
-      img: "/placeholder-wide.svg",
+      img: "/hair-wash.jpg",
     },
   ],
 
@@ -99,12 +99,12 @@ export const siteConfig = {
   galleryHeading: "The Lookbook",
   gallerySubheading: "A glimpse of recent cuts, color, and transformations from our chairs.",
   gallery: [
-    { src: "/lookbook-1.svg", alt: "Lived-in balayage" },
-    { src: "/lookbook-2.svg", alt: "Precision bob cut" },
-    { src: "/lookbook-3.svg", alt: "Dimensional blonde color" },
-    { src: "/lookbook-4.svg", alt: "Textured layers and styling" },
-    { src: "/lookbook-5.svg", alt: "Rich brunette gloss" },
-    { src: "/lookbook-6.svg", alt: "Special-occasion updo" },
+    { src: "/hair-coloring.jpg", alt: "Dimensional color work" },
+    { src: "/hair-trim.jpg", alt: "Precision cut and style" },
+    { src: "/hair-wash.jpg", alt: "Wash and conditioning treatment" },
+    { src: "/hair-trim2.jpg", alt: "Fresh cut and finish" },
+    { src: "/hair-wash2.jpg", alt: "Smoothing and gloss treatment" },
+    { src: "/salon-interior2.jpg", alt: "Inside the studio" },
   ],
 
   // ── About Section ──────────────────────────────────────────
@@ -112,6 +112,7 @@ export const siteConfig = {
     heading: "A Studio Built Around You",
     body: "Lumen Hair Studio is a small, independent team that cares more about how you feel than chasing trends. We take the time to understand your hair, your routine, and your goals — then create a look that's easy to keep up at home. No pressure, no judgment, just great hair.",
     image: "/salon-interior.jpg",
+    videoUrl: "/haircut-video.mp4",
     imageAlt: "Stylist finishing a client's color at a modern salon station",
     ctaLabel: "Book an Appointment",
   },

@@ -79,7 +79,13 @@ const SERVICE_ICONS = [Smile, Sparkles, ShieldCheck];
   <!-- ===== About ===== -->
   <section id="about" class="py-24 px-6 bg-gradient-to-b from-sky-50/60 to-white" aria-label="About">
     <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-14 items-center">
-      <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-[2.5rem] shadow-xl" loading="lazy" decoding="async" data-animate="left" />
+      {siteConfig.about.videoUrl ? (
+        <video class="w-full aspect-[4/3] object-cover rounded-[2.5rem] shadow-xl" autoplay muted loop playsinline poster={siteConfig.hero.bgImage} data-animate="left">
+          <source src={siteConfig.about.videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={siteConfig.hero.bgImage} alt="" class="w-full aspect-[4/3] object-cover rounded-[2.5rem] shadow-xl" loading="lazy" decoding="async" data-animate="left" />
+      )}
       <div data-animate="right">
         <span class="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary">Why Us</span>
         <h2 class="mt-4 font-display text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">{siteConfig.about.heading}</h2>
